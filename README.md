@@ -6,7 +6,7 @@
 一款行動裝置優先（Mobile-First）、純前端零後端的質感互動網頁。  
 以「暖黃桌燈 × 奶油手札 × 復古航空信封 × 淡淡壓花植物」為視覺基調，傳達「我一個人也能把自己哄得很開心，順便分你一點甜」的鬆弛與溫柔儀式感。
 
-🔗 **線上體驗**：`https://<你的GitHub帳號>.github.io/DailyLoveWords/`（開啟 GitHub Pages 後替換為正式網址）
+🔗 **線上體驗**：https://dorasql.github.io/DailyLoveWords/
 
 ---
 
