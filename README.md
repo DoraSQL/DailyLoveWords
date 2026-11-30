@@ -38,7 +38,7 @@
 ```text
 DailyLoveWords/
 ├── index.html          # 主網頁（介面、互動動畫、內嵌 SVG 與語錄載入邏輯）
-├── quotes.json         # 情話語錄資料庫（收錄 109 則語錄，由 index.html 直接讀取）
+├── quotes.json         # 情話語錄資料庫（收錄多則語錄，由 index.html 直接讀取）
 └── README.md           # 專案說明文件
 ```
 
