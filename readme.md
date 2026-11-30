@@ -38,7 +38,9 @@
 DailyLoveWords/
 ├── index.html          # 完整單檔網頁（已內建 109 則語錄與全部內嵌 SVG）
 ├── README.md           # 專案說明文件
-└── quotes.json         # 內建語錄
+└── data/               # （選用）若想獨立維護語錄庫可建立此資料夾
+    └── quotes.json     # 網頁上線時會優先讀取此檔，無此檔則自動使用內建語錄
+    
 ```
 
 ---
