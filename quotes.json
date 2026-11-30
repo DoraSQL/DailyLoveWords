@@ -870,29 +870,5 @@
     "bgmUrl": null,
     "lineCount": 1,
     "isDialogue": false
-  },
-  {
-    "id": "q110",
-    "text": "I love three things in this world.\nSun, Moon, and You.\nSun for morning, Moon for night, and You forever.",
-    "author": null,
-    "bgmUrl": null,
-    "lineCount":3,
-    "isDialogue": false
-  },
-  {
-    "id": "q111",
-    "text": "浮世三千，吾愛有三：\n日、月與卿。\n日為朝，月為暮，\n卿為朝朝暮暮。",
-    "author": null,
-    "bgmUrl": null,
-    "lineCount": 4,
-    "isDialogue": false
-  },
-  {
-    "id": "q112",
-    "text": "世間阮愛三項：\n愛日頭、愛月娘、閣愛你。\n愛日頭天光時，愛月娘暗頭時，\n愛你是不管時。",
-    "author": null,
-    "bgmUrl": null,
-    "lineCount": 4,
-    "isDialogue": false
   }
 ]
