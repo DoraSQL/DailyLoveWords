@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日情話明信片｜Daily Love Postcard</title>
+
+  <!-- Google Fonts: LXGW WenKai TC (手寫手札感), Noto Sans TC (介面字體), Cormorant Garamond (郵戳細襯線) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2canvas CDN (高解析度明信片與信封 PNG 匯出) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            wenkai: ['"LXGW WenKai TC"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. 全域基礎樣式與字體設定
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+      background-color: #FBF6EE;
+      color: #5C4338;
+      overflow-x: hidden;
+    }
+
+    .font-wenkai {
+      font-family: 'LXGW WenKai TC', serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* 細緻暖色捲軸 */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(154, 132, 120, 0.34);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       2. 主背景氛圍（暖黃桌燈光暈 × 奶油紙底色）
+       ========================================================================== */
+    #app-viewport {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: hidden;
+      background-color: #FBF6EE;
+      background-image:
+        radial-gradient(ellipse 84% 52% at 50% -4%, rgba(255, 243, 214, 0.96) 0%, rgba(255, 243, 214, 0.56) 44%, rgba(251, 246, 238, 0) 78%),
+        radial-gradient(circle at 88% 92%, rgba(246, 223, 212, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(226, 234, 224, 0.32) 0%, transparent 44%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #app-scroll-area {
+      width: 100%;
+      flex: 1;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       3. 細微紙張纖維雜訊紋理 (CSS SVG Noise)
+       ========================================================================== */
+    .paper-noise::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    /* ==========================================================================
+       4. 和紙膠帶、鋸齒郵票框與復古航空信封外框
+       ========================================================================== */
+    .washi-tape {
+      position: absolute;
+      height: 22px;
+      width: 72px;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+      opacity: 0.84;
+      border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(92, 67, 56, 0.09);
+      pointer-events: none;
+      z-index: 8;
+      backdrop-filter: blur(1px);
+    }
+    .washi-tape::before,
+    .washi-tape::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0 3px,
+        rgba(255, 255, 255, 0.42) 3px 6px
+      );
+    }
+    .washi-tape::before { left: 0; }
+    .washi-tape::after { right: 0; }
+
+    /* 鋸齒郵票外框質感 */
+    .postage-stamp-frame {
+      position: relative;
+      background: #FFFDF9;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1.5px dashed rgba(138, 108, 92, 0.42);
+      box-shadow:
+        0 0 0 3px #FFFDF9,
+        0 3px 8px rgba(92, 67, 56, 0.09);
+    }
+
+    /* 復古航空信封斜紋滾邊外框 */
+    .envelope-outer {
+      position: relative;
+      padding: 7px;
+      border-radius: 22px;
+      background-color: #EFE5D6;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(201, 106, 91, 0.78) 0px,
+        rgba(201, 106, 91, 0.78) 10px,
+        #EFE5D6 10px,
+        #EFE5D6 17px,
+        rgba(122, 148, 126, 0.78) 17px,
+        rgba(122, 148, 126, 0.78) 27px,
+        #EFE5D6 27px,
+        #EFE5D6 34px
+      );
+      box-shadow:
+        0 22px 44px -16px rgba(92, 67, 56, 0.24),
+        0 4px 14px -4px rgba(132, 102, 82, 0.12);
+    }
+
+    /* 信封暖燕麥牛皮紙口袋本體 */
+    .envelope-pocket {
+      position: relative;
+      background-color: #EFE5D6;
+      background-image: linear-gradient(180deg, #E8DCC9 0%, #EFE5D6 18%, #F2E9DB 100%);
+      border-radius: 16px;
+      padding: 28px 14px 16px;
+      border: 1px solid rgba(164, 137, 115, 0.26);
+      overflow: visible;
+    }
+
+    /* 細緻火漆愛心封蠟 */
+    .envelope-wax-seal {
+      box-shadow:
+        0 3px 8px rgba(112, 58, 44, 0.28),
+        inset 0 2px 3px rgba(255, 236, 224, 0.42),
+        inset 0 -2px 4px rgba(108, 46, 34, 0.34);
+    }
+
+    /* 內層象牙厚磅明信片卡紙 */
+    .postcard-sheet {
+      position: relative;
+      background-color: #FFFDF9;
+      border-radius: 14px;
+      border: 1px solid #EAE0D1;
+      box-shadow:
+        0 10px 24px -10px rgba(92, 67, 56, 0.16),
+        0 2px 6px rgba(92, 67, 56, 0.05);
+    }
+
+    /* 明信片內部細微框線 */
+    .postcard-inner-frame {
+      border: 1px solid rgba(214, 198, 180, 0.45);
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       5. 首頁三選一牌面互動與 CSS 3D 翻轉舞台
+       ========================================================================== */
+    .cards-grid-stage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 16px 12px 22px;
+    }
+
+    .pick-card {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.36s ease,
+                  opacity 0.32s ease;
+      transform: translateY(var(--card-y, 0px)) rotate(var(--card-rot, 0deg));
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pick-card:hover {
+      transform: translateY(calc(var(--card-y, 0px) - 10px)) rotate(0deg) scale(1.035);
+      z-index: 15;
+    }
+
+    .pick-card:hover .pick-card-surface {
+      box-shadow:
+        0 20px 36px -12px rgba(142, 102, 68, 0.24),
+        0 0 26px rgba(255, 234, 184, 0.78);
+    }
+
+    .pick-card:active {
+      transform: translateY(calc(var(--card-y, 0px) - 3px)) scale(0.98);
+    }
+
+    .pick-card.fade-away-left {
+      opacity: 0;
+      transform: translateX(-36px) rotate(-11deg) scale(0.9);
+      pointer-events: none;
+    }
+    .pick-card.fade-away-right {
+      opacity: 0;
+      transform: translateX(36px) rotate(11deg) scale(0.9);
+      pointer-events: none;
+    }
+    .pick-card.chosen-lift {
+      transform: translateY(-14px) rotate(0deg) scale(1.06);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .pick-card-surface {
+      height: 246px;
+      transition: box-shadow 0.36s ease;
+    }
+
+    .pick-card-stamp {
+      width: 82px;
+      height: 82px;
+    }
+
+    .pick-card-label {
+      font-size: 0.82rem;
+    }
+
+    /* CSS 3D 翻轉容器 */
+    .flip-scene {
+      perspective: 1450px;
+      width: 100%;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.66s cubic-bezier(0.24, 1.14, 0.42, 1);
+    }
+
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .flip-face-front {
+      position: relative;
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+
+    /* 翻面暖金星芒粒子 */
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+      }
+      24% {
+        opacity: 1;
+        transform: translate(calc(var(--tx) * 0.45), calc(var(--ty) * 0.45)) scale(1.15) rotate(45deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.35) rotate(115deg);
+      }
+    }
+    .sparkle-particle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      pointer-events: none;
+      z-index: 40;
+      animation: sparkleBurst 0.96s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 愛心收藏彈跳動畫 */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38); }
+      68% { transform: scale(0.88); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart-pop {
+      animation: heartPop 0.42s cubic-bezier(0.22, 1.4, 0.45, 1);
+    }
+
+    /* ==========================================================================
+       6. 全站統一靠左對齊的三級智慧排版 (桌機預設 + 手機響應式自適應)
+       ========================================================================== */
+    .header-title {
+      font-size: 1.85rem;
+      line-height: 1.38;
+    }
+    .header-intro {
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+
+    .revealed-wrapper {
+      max-width: 500px;
+    }
+
+    .postcard-pad {
+      padding: 26px 28px 22px;
+    }
+    .postcard-pad.is-long {
+      padding: 20px 22px 18px;
+    }
+
+    /* 嚴格統一全站靠左對齊 */
+    .quote-text-short {
+      font-size: 1.22rem;
+      line-height: 1.9;
+      text-align: left;
+    }
+    .quote-text-medium {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      text-align: left;
+    }
+    .quote-text-long {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    /* 手機版 (<640px) 響應式微調：緊湊扇形三選一、單手好點擊、長詩不爆版 */
+    @media (max-width: 639px) {
+      .cards-grid-stage {
+        gap: 0px;
+        padding: 12px 2px 18px;
+        max-width: 344px;
+      }
+      .pick-card[data-card-idx="0"] {
+        margin-right: -8px;
+        --card-y: 8px;
+        --card-rot: -5.5deg;
+        z-index: 2;
+      }
+      .pick-card[data-card-idx="1"] {
+        --card-y: -4px;
+        --card-rot: 0deg;
+        z-index: 4;
+      }
+      .pick-card[data-card-idx="2"] {
+        margin-left: -8px;
+        --card-y: 8px;
+        --card-rot: 5.5deg;
+        z-index: 2;
+      }
+      .pick-card-surface {
+        height: 174px;
+      }
+      .pick-card-stamp {
+        width: 58px;
+        height: 58px;
+      }
+      .pick-card-label {
+        font-size: 0.7rem;
+      }
+      .washi-tape {
+        width: 46px;
+        height: 16px;
+        top: -7px;
+      }
+      .header-title {
+        font-size: 1.35rem;
+      }
+      .header-intro {
+        font-size: 0.84rem;
+        line-height: 1.76;
+      }
+      .envelope-outer {
+        padding: 6px;
+        border-radius: 20px;
+      }
+      .envelope-pocket {
+        padding: 24px 10px 12px;
+        border-radius: 14px;
+      }
+      .postcard-pad {
+        padding: 20px 16px 18px;
+      }
+      .postcard-pad.is-long {
+        padding: 16px 14px 14px;
+      }
+      .quote-text-short {
+        font-size: 1.12rem;
+        line-height: 1.9;
+      }
+      .quote-text-medium {
+        font-size: 1.02rem;
+        line-height: 1.85;
+      }
+      .quote-text-long {
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+      .postmark-badge {
+        transform: scale(0.84);
+        transform-origin: top right;
+      }
+      .mobile-compact-pad {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+    }
+
+    /* 收藏抽屜與 Toast 過渡動畫 */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-pill {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 離屏 PNG 匯出舞台（避開 3D 翻轉造成的影像誤差） */
+    #png-export-sandbox {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 480px;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       主視角容器（響應式自適應桌機與手機）
+       ======================================================================== -->
+  <div id="app-viewport" class="paper-noise">
+
+    <!-- 頁面主內容區 -->
+    <div id="app-scroll-area" class="custom-scroll">
+
+      <!-- ==================================================================
+           淡淡植物花紋背景層（四角壓花枝葉 SVG，低透明度不干擾閱讀）
+           ================================================================== -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+        <!-- 頂部柔和暖黃桌燈光暈 -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-[#FFF3D6]/55 blur-3xl"></div>
+
+        <!-- 左上角：尤加利葉垂墜枝條（莫蘭迪鼠尾草綠 #8B9E87） -->
+        <svg class="absolute -top-4 -left-6 w-48 sm:w-64 h-auto opacity-[0.16] text-[#8B9E87]" viewBox="0 0 240 260" fill="none">
+          <path d="M18 0 C32 58, 62 118, 128 192" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M36 42 C18 38, 10 54, 24 64 C36 72, 46 58, 36 42 Z" fill="currentColor" opacity="0.55"/>
+          <path d="M52 38 C68 20, 88 26, 80 44 C73 60, 56 54, 52 38 Z" fill="currentColor" opacity="0.45"/>
+          <path d="M58 84 C34 84, 26 104, 44 114 C60 122, 72 104, 58 84 Z" fill="currentColor" opacity="0.5"/>
+          <path d="M76 88 C98 72, 118 82, 108 102 C98 118, 80 108, 76 88 Z" fill="currentColor" opacity="0.4"/>
+          <path d="M84 134 C60 138, 56 158, 74 166 C90 172, 98 152, 84 134 Z" fill="currentColor" opacity="0.45"/>
+          <path d="M104 136 C126 124, 142 138, 130 156 C120 170, 106 156, 104 136 Z" fill="currentColor" opacity="0.38"/>
+          <path d="M126 184 C140 178, 152 192, 140 206 C130 214, 120 200, 126 184 Z" fill="currentColor" opacity="0.5"/>
+          <path d="M46 68 C78 60, 116 44, 152 16" stroke="#B8A392" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="114" cy="42" r="7" fill="#B8A392" opacity="0.45"/>
+          <circle cx="136" cy="28" r="5.5" fill="#B8A392" opacity="0.4"/>
+          <circle cx="92" cy="54" r="6" fill="#8B9E87" opacity="0.35"/>
+        </svg>
+
+        <!-- 右上角：溫柔蕨類與壓花細葉（暖灰褐 #B8A392 + 鼠尾草綠 #8B9E87） -->
+        <svg class="absolute -top-2 -right-6 w-44 sm:w-60 h-auto opacity-[0.15] text-[#B8A392]" viewBox="0 0 220 240" fill="none">
+          <path d="M210 8 C172 52, 142 104, 108 184" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M178 44 C154 34, 144 48, 160 58 C170 64, 178 54, 178 44 Z" fill="#8B9E87" opacity="0.5"/>
+          <path d="M192 58 C210 64, 212 82, 194 84 C182 86, 182 68, 192 58 Z" fill="currentColor" opacity="0.55"/>
+          <path d="M156 80 C130 72, 120 88, 138 98 C150 104, 158 92, 156 80 Z" fill="currentColor" opacity="0.5"/>
+          <path d="M168 96 C190 102, 192 120, 172 122 C160 124, 160 106, 168 96 Z" fill="#8B9E87" opacity="0.45"/>
+          <path d="M134 122 C110 116, 102 132, 120 140 C130 144, 138 134, 134 122 Z" fill="#8B9E87" opacity="0.45"/>
+          <path d="M144 138 C164 146, 164 162, 146 162 C136 162, 136 146, 144 138 Z" fill="currentColor" opacity="0.45"/>
+          <path d="M114 164 C98 164, 92 178, 106 186 C116 190, 122 176, 114 164 Z" fill="currentColor" opacity="0.5"/>
+        </svg>
+
+        <!-- 左下角：圓葉椒草小枝（鼠尾草綠 #8B9E87） -->
+        <svg class="absolute -bottom-6 -left-4 w-48 sm:w-64 h-auto opacity-[0.15] text-[#8B9E87]" viewBox="0 0 240 220" fill="none">
+          <path d="M24 220 C48 168, 86 122, 148 82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M58 174 C32 154, 14 124, 24 88" stroke="#B8A392" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="26" cy="86" rx="18" ry="15" transform="rotate(-18 26 86)" fill="currentColor" opacity="0.42"/>
+          <ellipse cx="64" cy="130" rx="19" ry="16" transform="rotate(14 64 130)" fill="#B8A392" opacity="0.45"/>
+          <ellipse cx="98" cy="112" rx="16" ry="13" transform="rotate(-24 98 112)" fill="currentColor" opacity="0.48"/>
+          <ellipse cx="118" cy="144" rx="15" ry="12" transform="rotate(20 118 144)" fill="currentColor" opacity="0.38"/>
+          <ellipse cx="148" cy="82" rx="14" ry="11" transform="rotate(-12 148 82)" fill="#B8A392" opacity="0.5"/>
+          <circle cx="88" cy="166" r="11" fill="currentColor" opacity="0.32"/>
+        </svg>
+
+        <!-- 右下角：細緻壓花與嫩芽線條（暖灰褐 #B8A392 + 鼠尾草綠 #8B9E87） -->
+        <svg class="absolute -bottom-4 -right-4 w-52 sm:w-68 h-auto opacity-[0.17] text-[#B8A392]" viewBox="0 0 250 230" fill="none">
+          <path d="M232 230 C194 176, 158 134, 96 92" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M188 184 C198 138, 212 102, 224 64" stroke="#8B9E87" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M164 146 C144 156, 134 176, 156 178 C174 180, 178 160, 164 146 Z" fill="#8B9E87" opacity="0.45"/>
+          <path d="M138 122 C116 126, 108 144, 128 148 C144 150, 148 134, 138 122 Z" fill="currentColor" opacity="0.45"/>
+          <path d="M126 110 C130 88, 150 82, 154 102 C156 116, 138 120, 126 110 Z" fill="#8B9E87" opacity="0.4"/>
+          <g transform="translate(94, 90)" fill="currentColor" opacity="0.55">
+            <circle cx="0" cy="-10" r="6"/>
+            <circle cx="9.5" cy="-3" r="6"/>
+            <circle cx="6" cy="8" r="6"/>
+            <circle cx="-6" cy="8" r="6"/>
+            <circle cx="-9.5" cy="-3" r="6"/>
+            <circle cx="0" cy="0" r="4" fill="#FBF6EE"/>
+          </g>
+          <path d="M206 118 C188 112, 184 96, 200 94 C212 94, 214 108, 206 118 Z" fill="#8B9E87" opacity="0.45"/>
+          <path d="M222 72 C210 56, 222 44, 232 58 C236 66, 228 74, 222 72 Z" fill="#8B9E87" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- ==================================================================
+           頂部導覽列：今日日期小標 + 右上角「口袋收藏」
+           ================================================================== -->
+      <nav class="relative z-20 w-full max-w-3xl mx-auto px-5 pt-4 pb-1 flex items-center justify-between mobile-compact-pad">
+        <div id="top-date-chip" class="text-xs tracking-wider text-[#8F7465] flex items-center gap-1.5 font-medium">
+          <!-- JS 動態注入今日日期 -->
+        </div>
+
+        <button onclick="openDrawer()" aria-label="開啟口袋收藏"
+          class="group relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] text-[#5C4338] border border-[#E6D7C6] shadow-sm transition-all cursor-pointer active:scale-95">
+          <svg class="w-3.5 h-3.5 text-[#D6786D] transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>口袋收藏</span>
+          <span id="fav-count-badge"
+            class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#D6786D] text-white text-[10px] font-semibold flex items-center justify-center">
+            0
+          </span>
+        </button>
+      </nav>
+
+      <!-- ==================================================================
+           主視覺舞台
+           ================================================================== -->
+      <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-5 pt-3 pb-10 flex flex-col items-center mobile-compact-pad">
+
+        <!-- 首頁固定標題與兩行引言文案 -->
+        <section class="w-full max-w-xl text-center mb-5">
+          <div class="inline-flex items-center gap-1.5 text-[11px] tracking-[0.22em] text-[#A28574] mb-1.5 uppercase font-editorial">
+            <span>Daily Love Postcard</span>
+          </div>
+          <h1 class="header-title font-wenkai font-bold text-[#5C4338] tracking-wide mb-3">
+            給今天的自己，一張手寫明信片
+          </h1>
+          <p class="header-intro font-wenkai text-[#856F63] max-w-md mx-auto">
+            沒人寫情話給我，我只好自己寫給自己 XD<br/>
+            祝我自己不再孤單。也祝福看著這段文字的你，永遠不再孤獨。
+          </p>
+        </section>
+
+        <!-- 階段 1：首頁三選一明信片舞台 -->
+        <section id="stage-pick" class="w-full transition-all duration-300">
+          <div class="text-center mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs px-3.5 py-1 rounded-full bg-[#FFFDF9]/85 text-[#8B7162] border border-[#EAE0D2] shadow-2xs">
+              <span>✨ 憑直覺挑一張，翻開今天的明信片</span>
+            </span>
+          </div>
+
+          <div id="cards-grid" class="cards-grid-stage">
+            <!-- JS 渲染三張莫蘭迪手札明信片牌背 -->
+          </div>
+
+          <!-- 若今天已經抽過第一張，在選牌舞台底下附上輕量返回連結 -->
+          <div id="pick-return-today-wrap" class="hidden text-center mt-2">
+            <button onclick="returnToTodayCard()"
+              class="text-xs text-[#9A8478] hover:text-[#5C4338] underline underline-offset-4 transition cursor-pointer">
+              回到今日第一張明信片
+            </button>
+          </div>
+        </section>
+
+        <!-- 階段 2：翻開後的明信片正面（復古航空信封外框 ＋ 象牙厚磅明信片內容） -->
+        <section id="stage-revealed" class="hidden w-full flex-col items-center">
+          <div class="revealed-wrapper w-full relative">
+            <!-- 暖金星芒粒子容器 -->
+            <div id="sparkle-layer" class="pointer-events-none absolute inset-0 overflow-visible z-30"></div>
+
+            <!-- CSS 3D 翻轉卡片舞台 -->
+            <div class="flip-scene">
+              <div id="flip-inner" class="flip-inner">
+                <!-- 翻轉起始背面（顯示剛點選的那張牌背） -->
+                <div id="flip-back-slot" class="flip-face flip-face-back"></div>
+
+                <!-- 翻轉後正面（信封外框包裹明信片） -->
+                <div id="flip-front-slot" class="flip-face flip-face-front"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片底部操作按鈕區 -->
+          <div id="action-controls" class="w-full max-w-[500px] mt-5 flex flex-col items-center gap-3 opacity-0 transition-opacity duration-500">
+
+            <!-- 主操作按鈕列 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+              <button onclick="resetToPickStage()"
+                class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#5C4338] hover:bg-[#49342B] text-[#FFFDF9] shadow-sm transition-all cursor-pointer active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+                <span>再翻一張看看</span>
+              </button>
+
+              <button onclick="copyCurrentQuote()"
+                class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#FFFDF9] hover:bg-[#F7EFE4] text-[#5C4338] border border-[#E5D7C6] shadow-sm transition-all cursor-pointer active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>複製文字</span>
+              </button>
+
+              <button onclick="exportCurrentPostcard()" id="btn-export-png"
+                class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#FFFDF9] hover:bg-[#F7EFE4] text-[#5C4338] border border-[#E5D7C6] shadow-sm transition-all cursor-pointer active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="export-btn-text">收藏這張圖片</span>
+              </button>
+            </div>
+
+            <!-- 存圖底部署名開關 + 回到今日第一張 -->
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#7E6659]">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1 rounded-full bg-[#FFFDF9]/65 border border-[#ECE0D1]/80 hover:bg-[#FFFDF9] transition">
+                <input type="checkbox" id="chk-blessing-footer" onchange="toggleBlessingFooter(this.checked)"
+                  class="w-3.5 h-3.5 rounded accent-[#B87A62] cursor-pointer" />
+                <span>附上「祝你不再孤獨」底部署名</span>
+              </label>
+
+              <button id="btn-return-today" onclick="returnToTodayCard()"
+                class="hidden text-xs text-[#9A8478] hover:text-[#5C4338] underline underline-offset-4 transition cursor-pointer">
+                回到今日第一張
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 頁尾暖心註記與著作權聲明（不納入明信片 PNG 匯出範圍） -->
+        <footer class="mt-auto w-full max-w-xl mx-auto pt-10 pb-8 sm:pb-10 text-center">
+          <div class="border-t border-[#E8DDD0] pt-5 px-3 space-y-2.5">
+            <p class="text-[11px] text-[#9A8478]/80 tracking-wide">
+              Daily Love Postcard · 把溫柔留給今天的自己
+            </p>
+            <div class="font-sans text-[12px] leading-[1.8] text-[#9A8478] tracking-normal max-w-lg mx-auto space-y-0.5">
+              <p>本站不主張所收錄第三方文字的著作權。</p>
+              <p>這裡是我的情話收藏，分享給也喜歡這些句子的人。</p>
+              <p>若有文字誤植、作者或出處漏標或標錯，或權利人希望移除內容，歡迎<a id="contact-link" href="#" class="text-[#8C6F61] hover:text-[#5C4338] underline underline-offset-4 decoration-[#8C6F61]/60 hover:decoration-[#5C4338] transition-colors duration-200 cursor-pointer">聯絡我</a>，我會儘快處理。謝謝！</p>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+
+      <!-- 暖色 Toast 通知 -->
+      <div id="toast-box"
+        class="toast-pill pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 z-50 px-4 py-2.5 rounded-full text-xs font-medium shadow-lg flex items-center gap-1.5 whitespace-nowrap bg-[#5C4338] text-[#FFFDF9]">
+        <span id="toast-msg">這段話收進口袋囉 ✨</span>
+      </div>
+
+      <!-- ==================================================================
+           口袋收藏側邊抽屜（奶油紙質 Drawer）
+           ================================================================== -->
+      <div id="fav-drawer-overlay" class="hidden fixed inset-0 z-50">
+        <div onclick="closeDrawer()" id="fav-backdrop"
+          class="drawer-backdrop absolute inset-0 bg-[#3B2A22]/35 backdrop-blur-[2px] opacity-0"></div>
+
+        <aside id="fav-panel"
+          class="drawer-panel absolute top-0 right-0 h-full w-[86%] max-w-[350px] bg-[#FCF7EF] text-[#5C4338] shadow-2xl translate-x-full flex flex-col border-l border-[#E6D9C9]">
+          <!-- 抽屜標頭 -->
+          <div class="px-5 py-4 border-b border-[#EADFD2] flex items-center justify-between bg-[#FFFDF9]/85">
+            <div class="flex items-center gap-2">
+              <span class="text-base">💌</span>
+              <h2 class="font-wenkai text-base font-bold">我的口袋收藏</h2>
+              <span id="drawer-count" class="text-xs px-2 py-0.5 rounded-full bg-[#F3E5D8] text-[#8A6856]">0</span>
+            </div>
+            <button onclick="closeDrawer()" aria-label="關閉收藏抽屜"
+              class="p-1.5 rounded-full hover:bg-[#EFE4D7] transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 收藏清單內容 -->
+          <div id="fav-list" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3">
+            <!-- JS 動態渲染收藏卡片 -->
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 離屏專用 PNG 匯出舞台（乾淨無 3D 變形，確保信封＋明信片清晰完整匯出） -->
+  <div id="png-export-sandbox" aria-hidden="true"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 完整內建 109 則語錄資料（啟動時優先嘗試 fetch('./data/quotes.json')，失敗時無縫啟用）
+       ========================================================================== */
+    const BUILTIN_QUOTES = [
+      {"id":"q001","text":"跟你在一起的時光都很耀眼，因為天氣好、不好、剛剛好，每一天都很美好。","author":"韓劇《鬼怪》","bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q002","text":"戒嚴容易，戒你難。","author":"蔣介石","bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q003","text":"與其抱怨，不如抱我","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q004","text":"你是米糕，我是香菜，我們加在一起才是美食。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q005","text":"天冷了，有什麼事情，到我被窩說。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q006","text":"我懷疑你的本質是一本書，不然為什麼讓我越看越想睡。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q007","text":"過於害怕失去\n往往會成為真正失去的主因","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q008","text":"你的好\n就像無糖黑咖啡\n對的人就知道","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q009","text":"愛情就是上輩子欠下的情債\n用這輩子還\n我上輩子一定俗不可耐\n搞得我今生無債可還","author":"三毛","bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q010","text":"老婆：老公，我這麼胖，你會不會不愛我？\n老公：怎麼會？你瘦的時候住進我心裡；後來變胖了，卡在裡面便出不來。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":true},
+      {"id":"q011","text":"我們來交換禮物吧\n女：好吧\n男：我是你的，你是我的","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":true},
+      {"id":"q012","text":"如果你決定要來找我了\n就請你帶著\n足夠愛我的容器\n好讓我把餘生的溫柔\n都盛給你","author":"陳繁齊〈如果你決定要來〉","bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q013","text":"最開心的事情，\n第一個想要告訴你；\n最害怕的事情，\n第一個擔心的，也是你。","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q014","text":"願得一心人，白首不相離。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q015","text":"或許我不該老覺得自己\n缺乏某種命運去擁有更好的東西\n好幾次在睡前我再三的告訴自己\n只要此刻全心全意投入\n其實就是最美好的結局","author":"節選自羅智成《迷宮書店》","bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q016","text":"不打擾\n是我最後的溫柔","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q017","text":"就算我們沒能走到最後\n我也不會遺憾\n你有你的酸甜苦辣\n我有我的喜怒哀樂\n既然相遇的時間不足以讓我們\n為彼此停留\n那就祝今後的我們\n披著各自的驕傲\n互不打擾","author":null,"bgmUrl":null,"lineCount":9,"isDialogue":false},
+      {"id":"q018","text":"當你放不下對方的時候\n多想想對方\n是怎麼放下你的","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q019","text":"後來\n我再也沒打擾你\n而你\n再也沒給我任何問候","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q020","text":"「親吻是一種讓兩個人因太靠近彼此而無法看到對方任何缺點的方法。」","author":"芮妮．雅斯內克","bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q021","text":"有沒有那麼一個人\n曾經讓你發了瘋的想\n現在卻是拚了命的忘","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q022","text":"雖知道某日你或許會棄我而去，總想永遠愛著你\n今夜你會不會來，你的愛還在不在\n只想擁有你，同到未來，陪伴著我相愛","author":"〈明天你會不會來〉歌詞","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q023","text":"我會愛你　到地久天長\n我會陪妳　到海枯石爛\n就算回到從前　這仍是我唯一決定\n我選擇了你 你選擇了我　這是我們的選擇","author":null,"bgmUrl":"https://youtu.be/RxJ4inLyDXA","lineCount":4,"isDialogue":false},
+      {"id":"q024","text":"我能想到最浪漫的事，就是和你一起慢慢變老\n直到我們老得哪兒也去不了，你還依然把我當成手心裡的寶","author":null,"bgmUrl":"https://youtu.be/VmeM46a3IDc","lineCount":2,"isDialogue":false},
+      {"id":"q025","text":"假如我不曾愛你 我不會失去自己\n想念的刺 釘住我的位置\n因為你總會提醒\n儘管我得到世界 有些幸福不是我的","author":null,"bgmUrl":"https://youtu.be/y5aYSn_tfUQ","lineCount":4,"isDialogue":false},
+      {"id":"q026","text":"沒結果的花  未完成的牽掛\n我們學會許多說法\n來掩飾不同的傷疤","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q027","text":"妳之所以感到孤獨\n並不是沒人關心你\n而是你在乎的那個人沒有關心你","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q028","text":"我願化身石橋\n受那五百年風吹\n只求她從橋上經過","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q029","text":"讓我親一下\n才知道\n你是王子\n還是青蛙","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q030","text":"何必念念不忘\n是嫌他不夠殘忍\n還是怪自己不夠蠢","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q031","text":"總有這樣的日子\n一早醒來\n感覺烏雲層層逼近\n這樣的日子\n必須想想快樂的事\n\n想一想你\n想一想你吧\n你就是那件快樂的事","author":null,"bgmUrl":null,"lineCount":8,"isDialogue":false},
+      {"id":"q032","text":"萬人寵 不如一人懂。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q033","text":"這次可不可以換你\n喜歡我到瘋掉？\n可以嗎？","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q034","text":"我的存在早已為你存在\n花的姿態早已為你盛開","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q035","text":"無數個瞬間都在想\n如果你在就好了\n結果還是我一個人熬過所有痛苦的時刻\n其實有你沒有你也不是這樣重要了","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q036","text":"早洩者的情色小說：\n有個美女，\n...\n.....\n.......\n完。","author":null,"bgmUrl":null,"lineCount":6,"isDialogue":false},
+      {"id":"q037","text":"有多少次，\n他沒有回覆你的短訊，\n然後讓你沒有了自己。","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q038","text":"手機沒電的時候\n很怕你找我\n卻忘了有電的時候\n你一次都沒主動過","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q039","text":"你對我來說像毒品，太誘惑了。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q040","text":"願你不再脆弱\n並永遠不需再假裝堅強","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q041","text":"如何讓你遇見我\n在我最美麗的時刻　　為這\n我已在佛前　　求了五百年\n求祂讓我們結一段塵緣\n佛於是把我化作一棵樹\n長在你必經的路旁\n在陽光下慎重地開滿了花\n朵朵都是我前世的盼望\n當你走近　　請你細聽\n那顫抖的葉是我等待的熱情\n而當你終於無視地走過\n在你身後落了一地的\n朋友啊　　那不是花瓣\n是我凋零的心","author":"席慕蓉〈一棵開花的樹〉","bgmUrl":null,"lineCount":14,"isDialogue":false},
+      {"id":"q042","text":"當你了解自己是真心想跟某人共度餘生時，\n你會希望這個餘生越快開始越好。","author":"諾拉．伊佛朗","bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q043","text":"他說只是一粒沙而已\n不必在意\n但這粒沙此刻在她眼裡","author":"蔡仁偉〈傷心事〉","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q044","text":"不管你曾經被傷害得有多深，\n總會有一個人的出現，\n讓你原諒之前生活對你所有的刁難。","author":"宮崎駿","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q045","text":"繫我一生心，負你千行淚。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q046","text":"大部分的痛苦\n都是不肯離場的結果\n沒有命定的不幸\n只有死命不放的執著","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q047","text":"喜歡一個人，為什麼非要談戀愛，\n可是喜歡一個人，怎麼甘心只能做朋友。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q048","text":"你跑這麼慢，\n我當初是怎麼讓你追上的？","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q049","text":"向來緣淺，\n奈何情深。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q050","text":"等待並不可怕，\n可怕的是不知道何時是個盡頭。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q051","text":"如果世界上曾經有那個人出現過，\n其他人都會變成將就。\n而我，不願意將就。","author":"顧漫《何以笙簫默》","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q052","text":"在感到寂寞的時候，\n可以試著找一些事做，\n或許還是不能解決寂寞這件事，\n但說不定能先處理好其他事。","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q053","text":"這世界上的人何其多，\n卻只有一個你","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q054","text":"『愛情是什麼？』\n泰戈爾說：眼睛為她下著雨，\n心卻為她打著傘，這就是愛情。","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q055","text":"被一個人深深地愛著將給你力量；\n深深地愛著一個人將給你勇氣。","author":"宮崎駿《霍爾的移動城堡》","bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q056","text":"你住的城市下雨了\n想問你有沒有帶傘\n但我忍住了\n就像我愛你\n卻給不了你要的陪伴","author":"宮崎駿","bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q057","text":"你可以不喜歡我\n但是你千萬不要喜歡別人","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q058","text":"你從不孤單，\n因為  這世上肯定有個人，\n在努力地走到你身邊。","author":"幾米","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q059","text":"Love is just a word until someone comes along\nand gives it meaning.\n愛只是一個字，直到有人出現賦予它意義。","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q060","text":"親愛的，出去玩累了，\n受傷的話就回來吧\n我還在這裡等你","author":"張愛玲","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q061","text":"我顛倒整個世界\n只為擺正妳的倒影","author":"張愛玲","bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q062","text":"既然我找不到你，\n只好站在顯眼的地方讓你找到了","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q063","text":"你說女兒要像你，才不會被人騙走。\n兒子呢也要像你，才會有人送上門。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q064","text":"後來，我終於知道如何去愛，\n可惜你，早已遠去，消失在人海……","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q065","text":"如果我是你的一顆淚珠，\n我會落在你的唇間，長駐在你的心裡；\n如果你是我的一顆淚珠，\n我一輩子也不會哭，因為我怕會失去你。","author":"張愛玲","bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q066","text":"在一個個漫漫長夜\n思念像千萬隻螞蟻一樣\n啃噬著我的身體","author":"三毛","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q067","text":"對不起，是我的錯。\n告訴我你現在好不好，\n你都做了些什麼？","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q068","text":"這樣好的天氣，\n適合出門，\n適合偷拍，\n適合與你，攜手同行","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q069","text":"愛情，不只是在月夜裡並肩散步，\n更是在風雨中的攜手相行。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q070","text":"給我一個理由，告訴我，你愛我。","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q071","text":"承認吧，你嫉妒得發狂","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q072","text":"不是沒想過有朝一日\n重逢會是什麼樣子，\n但怎麼也沒想到，\n居然連說一句「好久不見」的情分都沒有了","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q073","text":"那時候我眼光不好，\n喜歡了就喜歡了，\n沒有辦法。","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q074","text":"過去的就讓它永遠過去，再也不去在意。\n因為已是如此的累，如此的，迫不及待想要幸福。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q075","text":"那些留不住的就放手吧，\n給它自由，\n它會更加美麗。","author":"《歌劇魅影》","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q076","text":"誰傷害過你\n誰擊潰過你\n都不重要\n重要的是\n誰讓你重現笑容","author":null,"bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q077","text":"你不用這麼冷淡\n我也沒想過糾纏","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q078","text":"那時候是多麼的不顧一切\n換來的卻是厭惡嫌棄的眼神\n從他的眼睛裡\n看到一個可笑的我","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q079","text":"你是我眼都不眨\n就可以說喜歡的人\n我卻是你 頭都不抬\n就可以放手的人","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q080","text":"既生瑜   何生亮\n既生美食 何生脂肪\n既生我   何不生對象","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q081","text":"我們即使單獨生活也能過得很好，\n但好不容易相遇了，\n恕我多言：\n要不要生活在一起呢？","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q082","text":"你是我的sunshine，\n是我想拒絕也拒絕不了的陽光","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q083","text":"如果我知道有一天會這麼愛你\n我一定對你一見鍾情。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q084","text":"只要你敢\n把後面的幸福\n往我身上賭\n我就敢拚了命\n到最後讓你不輸","author":null,"bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q085","text":"你說\n會愛我一輩子\n那時我忘了問\n是   這輩子\n或是 下輩子？","author":null,"bgmUrl":null,"lineCount":5,"isDialogue":false},
+      {"id":"q086","text":"我只是希望在你眼裡，\n還是個女人，\n是個愛著你仰慕著你的女人。\n而不是工程師，也不是合作夥伴，更不是孩子的媽。","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q087","text":"不用擔心我們合不合適\n我百搭","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q088","text":"幸好思念無聲\n怕你震耳欲聾","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q089","text":"你不願種花\n你說 我不願看著她一點點凋落\n是的 為了避免結束\n你避免了一切開始","author":"顧城〈避免〉","bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q090","text":"他肯定沒發現\n你說著不介意時\n眼裡的絕望","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q091","text":"很慶幸可以走到你身邊，\n很遺憾沒能走進你心裡。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q092","text":"此路是我開，此樹是我栽，\n要想此路過，留下男人來。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q093","text":"如果有人對你\n毫不在乎 也不在意\n請相信這是他真實的表現\n而非他在欲擒故縱","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q094","text":"我從來沒有招惹妳，妳為什麼要來招惹我？\n既然招惹了，為什麼半途而廢？","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q095","text":"被雨困住的城市\n有你寫的文字陪著我","author":null,"bgmUrl":"https://youtu.be/2cCligRwFoI","lineCount":2,"isDialogue":false},
+      {"id":"q096","text":"我打江南走過\n那等在季節裡的容顏如蓮花般開落...\n東風不來，三月的柳絮不飛\n你的心如小小的寂寞的城\n恰若青石的街道向晚\n跫音不響，三月的春帷不揭\n你底心是小小的窗扉緊掩\n我達達的馬蹄是美麗的錯誤","author":"鄭愁予〈錯誤〉","bgmUrl":null,"lineCount":8,"isDialogue":false},
+      {"id":"q097","text":"我們都是孤獨的刺蝟，只有頻率相同的人，\n才能看見彼此內心深處不為人知的優雅。","author":"妙莉葉．芭貝里《刺蝟的優雅》","bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q098","text":"妳不一定能得到 白馬王子的擁抱，\n但妳的擁抱讓我覺得 我就是白馬王子。","author":"幾米","bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q099","text":"「唯有你也想見我的時候，我們見面才有意義。」","author":"西蒙波娃","bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q100","text":"人再多\n沒有你\n依舊孤單","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q101","text":"陌上花開，可緩緩歸矣","author":null,"bgmUrl":null,"lineCount":1,"isDialogue":false},
+      {"id":"q102","text":"如果愛上你是個錯誤\n我願一直錯下去","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q103","text":"外表只是我的武裝，\n內心還是需要你的關愛。","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q104","text":"不如就承認了吧\n妳並沒有想像中堅強\n也不想裝得刀槍不入\n妳只是想被溫暖地抱一下","author":null,"bgmUrl":null,"lineCount":4,"isDialogue":false},
+      {"id":"q105","text":"如果他喜歡你，就不會曖昧不清；\n如果他不再聯繫你，別為他找理由。\nHe's just not that into you.","author":"電影《他其實沒那麼喜歡你》","bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q106","text":"我是瘋了\n從愛上你的那刻起\n瘋得徹底","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q107","text":"我最怕麻煩\n但只要是你的事\n再怎樣麻煩都不麻煩","author":null,"bgmUrl":null,"lineCount":3,"isDialogue":false},
+      {"id":"q108","text":"To the world you may be one person,\nbut to me you are the world.","author":null,"bgmUrl":null,"lineCount":2,"isDialogue":false},
+      {"id":"q109","text":"「如果你給我的，和你給別人的是一樣的，那我就不要了。」","author":"三毛","bgmUrl":null,"lineCount":1,"isDialogue":false}
+    ];
+
+    /* ==========================================================================
+       2. 內嵌手繪風 SVG 插圖庫（郵票插圖、圓形郵戳、小貓肉球印記）
+       ========================================================================== */
+    const SVGS = {
+      // 牌背 1：冒熱氣的溫熱奶茶杯
+      milktea: `
+        <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="#6E4F40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 19 C26 14, 31 12, 29 8" stroke="#A6826D" stroke-width="1.8" />
+          <path d="M39 17 C37 12, 42 9, 40 5" stroke="#A6826D" stroke-width="1.8" />
+          <path d="M50 19 C48 14, 53 12, 51 8" stroke="#A6826D" stroke-width="1.8" />
+          <path d="M21 28 H55 V49 C55 59 48 64 38 64 C28 64 21 59 21 49 Z" fill="#FFFDF9" />
+          <path d="M23 36 Q38 40 53 36 V49 C53 57 47 62 38 62 C29 62 23 57 23 49 Z" fill="#E8C6A8" stroke="none" opacity="0.65"/>
+          <path d="M55 34 C63 34 65 40 64 45 C63 50 58 51 54 50" />
+          <ellipse cx="38" cy="65" rx="22" ry="3.5" fill="#E9D6C5" stroke="#6E4F40" stroke-width="1.6"/>
+          <path d="M34 45 C34 43 37 43 38 45 C39 43 42 43 42 45 C42 48 38 51 38 51 C38 51 34 48 34 45 Z" fill="#D98B7C" stroke="none"/>
+        </svg>`,
+
+      // 牌背 2：瞇眼打盹的圓滾滾小貓
+      cat: `
+        <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="#6E4F40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 57 C19 42 24 31 32 29 L30 20 L39 25 C43 24 47 24 51 25 L59 20 L57 29 C64 33 67 44 63 57 C60 63 26 63 22 57 Z" fill="#FFFDF9"/>
+          <path d="M34 39 Q37 42 40 39" stroke-width="2" />
+          <path d="M47 39 Q50 42 53 39" stroke-width="2" />
+          <path d="M41.5 43.5 Q43.5 45.5 45.5 43.5" stroke-width="1.8" />
+          <ellipse cx="33" cy="43" rx="3" ry="1.8" fill="#F0B5A8" stroke="none" opacity="0.8"/>
+          <ellipse cx="54" cy="43" rx="3" ry="1.8" fill="#F0B5A8" stroke="none" opacity="0.8"/>
+          <path d="M21 43 H28 M22 47 H28" stroke-width="1.4" opacity="0.7"/>
+          <path d="M59 43 H66 M59 47 H65" stroke-width="1.4" opacity="0.7"/>
+          <path d="M62 56 C69 54 71 46 66 44" stroke-width="2.2" />
+          <path d="M58 14 L63 14 L58 19 L63 19" stroke="#A6826D" stroke-width="1.5"/>
+          <path d="M66 9 L69 9 L66 13 L69 13" stroke="#A6826D" stroke-width="1.3"/>
+        </svg>`,
+
+      // 牌背 3：蝴蝶結小信封與星星
+      envelope: `
+        <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" stroke="#6E4F40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="15" y="28" width="50" height="34" rx="5" fill="#FFFDF9"/>
+          <path d="M17 30 L40 48 L63 30" />
+          <path d="M17 60 L33 45 M63 60 L47 45" opacity="0.5"/>
+          <circle cx="40" cy="46" r="4.5" fill="#DF9686" stroke="#6E4F40" stroke-width="1.5"/>
+          <path d="M36 46 C31 42 29 49 35 48 M44 46 C49 42 51 49 45 48" stroke="#DF9686" stroke-width="2"/>
+          <path d="M23 16 L24.5 20 L28.5 21.5 L24.5 23 L23 27 L21.5 23 L17.5 21.5 L21.5 20 Z" fill="#E8C276" stroke="none"/>
+          <path d="M60 14 L61 17 L64 18 L61 19 L60 22 L59 19 L56 18 L59 17 Z" fill="#E8C276" stroke="none"/>
+        </svg>`,
+
+      // 明信片右下角乾淨單獨的小貓肉球印記
+      cornerCatPaw: `
+        <svg viewBox="0 0 36 36" class="w-7 h-7 opacity-60 select-none" fill="none" aria-hidden="true">
+          <g fill="#B89B87">
+            <ellipse cx="10.5" cy="15.5" rx="2.3" ry="3" transform="rotate(-18 10.5 15.5)"/>
+            <ellipse cx="15.6" cy="11.5" rx="2.3" ry="3.1" transform="rotate(-6 15.6 11.5)"/>
+            <ellipse cx="21.4" cy="11.6" rx="2.3" ry="3.1" transform="rotate(8 21.4 11.6)"/>
+            <ellipse cx="26.2" cy="15.8" rx="2.2" ry="2.9" transform="rotate(20 26.2 15.8)"/>
+            <path d="M18.2 17.4 C13.8 17.4, 11.2 21.2, 12.6 24.6 C13.6 26.8, 16.2 26.2, 18.2 25.6 C20.3 26.2, 22.8 26.8, 23.8 24.6 C25.2 21.2, 22.6 17.4, 18.2 17.4 Z"/>
+          </g>
+        </svg>`
+    };
+
+    /* 首頁三張莫蘭迪手札牌背配置 */
+    const CARD_DECK_CONFIG = [
+      { bg: '#F6DFD4', border: '#E8C8B9', tape: '#F0C0AC', tapeRot: '-4deg', rot: '-3.6deg', svg: SVGS.milktea,  label: 'No.01 溫熱' },
+      { bg: '#F9ECCC', border: '#EAD8AB', tape: '#E4CA8D', tapeRot: '2deg',  rot: '0.6deg',  svg: SVGS.cat,      label: 'No.02 偷閒' },
+      { bg: '#E2EAE0', border: '#CAD7C7', tape: '#B5CBB1', tapeRot: '4deg',  rot: '3.6deg',  svg: SVGS.envelope, label: 'No.03 心意' }
+    ];
+
+    /* ==========================================================================
+       3. 應用程式狀態與 localStorage 持久化管理
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      TODAY_LOCK: 'daily_love_postcard_today_v2',
+      SEEN_IDS:   'daily_love_postcard_seen_v2',
+      FAVORITES:  'daily_love_postcard_favs_v2'
+    };
+
+    let quotesPool = [...BUILTIN_QUOTES];
+
+    let state = {
+      stage: 'pick',         // 'pick' | 'revealed'
+      selectedCardIdx: 1,
+      currentQuote: null,
+      includeBlessing: false,
+      todayLock: loadStorage(STORAGE_KEYS.TODAY_LOCK, null), // { date: 'YYYY-MM-DD', quoteId, cardIdx }
+      seenIds: loadStorage(STORAGE_KEYS.SEEN_IDS, []),
+      favorites: loadStorage(STORAGE_KEYS.FAVORITES, []),
+      isAnimating: false
+    };
+
+    let toastTimer = null;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // 忽略隱私模式或儲存空間限制
+      }
+    }
+
+    /* ==========================================================================
+       4. 日期與字串工具
+       ========================================================================== */
+    function getTodayInfo() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const weekdaysZh = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      return {
+        isoDate: `${y}-${m}-${d}`,
+        dotDate: `${y}.${m}.${d}`,
+        weekdayZh: weekdaysZh[now.getDay()]
+      };
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatQuoteNumber(id) {
+      const digits = String(id || '').replace(/\D/g, '');
+      return digits ? `No.${digits.padStart(3, '0')}` : 'No.001';
+    }
+
+    /* ==========================================================================
+       5. 語錄資料載入（優先 fetch('./data/quotes.json')，失敗優雅降級使用內建 109 則）
+       ========================================================================== */
+    async function loadQuotesData() {
+      try {
+        const resp = await fetch('./data/quotes.json', { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data) && data.length > 0 && data[0].text) {
+            quotesPool = data;
+          }
+        }
+      } catch (e) {
+        // 單檔開啟或無外部檔案時無縫沿用內建 109 則語錄
+        quotesPool = [...BUILTIN_QUOTES];
+      }
+    }
+
+    /* ==========================================================================
+       6. 不重複抽牌引擎（109 則全輪過才自動洗牌重來）
+       ========================================================================== */
+    function drawNextUniqueQuote() {
+      let unseen = quotesPool.filter(q => !state.seenIds.includes(q.id));
+      if (unseen.length === 0) {
+        state.seenIds = [];
+        unseen = quotesPool.filter(q => !state.currentQuote || q.id !== state.currentQuote.id);
+      }
+      const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+      state.seenIds.push(chosen.id);
+      saveStorage(STORAGE_KEYS.SEEN_IDS, state.seenIds);
+      return chosen;
+    }
+
+    function hasValidTodayLock() {
+      const todayIso = getTodayInfo().isoDate;
+      return Boolean(
+        state.todayLock &&
+        state.todayLock.date === todayIso &&
+        quotesPool.some(q => q.id === state.todayLock.quoteId)
+      );
+    }
+
+    function isViewingTodayFirstCard() {
+      return Boolean(
+        hasValidTodayLock() &&
+        state.currentQuote &&
+        state.currentQuote.id === state.todayLock.quoteId
+      );
+    }
+
+    /* ==========================================================================
+       7. 建立牌背 HTML（三選一舞台 & 3D 翻轉起始背面共用）
+       ========================================================================== */
+    function buildCardBackHTML(cardIdx, isFlipBack = false) {
+      const card = CARD_DECK_CONFIG[cardIdx] || CARD_DECK_CONFIG[0];
+      const boxClass = isFlipBack
+        ? 'w-full h-full min-h-[300px]'
+        : 'pick-card-surface w-full';
+
+      return `
+        <div class="${boxClass} rounded-2xl relative flex flex-col items-center justify-between py-4 px-2.5 shadow-md"
+             style="background:${card.bg}; border: 1.5px solid ${card.border};">
+          <div class="washi-tape" style="background:${card.tape}; --tape-rot:${card.tapeRot};"></div>
+          <div class="w-full h-full rounded-xl border border-dashed border-[#8C6D5C]/28 flex flex-col items-center justify-center gap-2.5 p-2">
+            <div class="postage-stamp-frame">
+              <div class="pick-card-stamp flex items-center justify-center">
+                ${card.svg}
+              </div>
+            </div>
+            <span class="pick-card-label font-wenkai font-bold text-[#6F5446] tracking-wider text-center leading-tight">${card.label}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPickStage() {
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = CARD_DECK_CONFIG.map((card, idx) => `
+        <div class="pick-card relative" style="--card-rot: ${card.rot};"
+             data-card-idx="${idx}" onclick="handleCardPick(${idx})"
+             role="button" tabindex="0" aria-label="翻開第 ${idx + 1} 張明信片：${card.label}">
+          ${buildCardBackHTML(idx, false)}
+        </div>
+      `).join('');
+
+      const returnWrap = document.getElementById('pick-return-today-wrap');
+      if (hasValidTodayLock()) {
+        returnWrap.classList.remove('hidden');
+      } else {
+        returnWrap.classList.add('hidden');
+      }
+    }
+
+    /* ==========================================================================
+       8. 建立明信片正面（外層：復古航空信封外框 ＋ 內層：象牙厚磅明信片排版）
+          全站文字嚴格統一「靠左對齊 (text-align: left)」
+       ========================================================================== */
+    function getTypographyClass(quote) {
+      if (quote.lineCount >= 8) return 'quote-text-long';
+      if (quote.lineCount >= 3 || quote.isDialogue) return 'quote-text-medium';
+      return 'quote-text-short';
+    }
+
+    function buildPostmarkSVG(today) {
+      return `
+        <svg viewBox="0 0 112 72" class="postmark-badge w-[96px] h-[62px] select-none shrink-0" fill="none" aria-label="今日郵戳 ${today.dotDate}">
+          <!-- 波浪郵戳線 -->
+          <path d="M2 22 Q12 17, 22 22 T42 22" stroke="#B69E8E" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M2 31 Q12 26, 22 31 T42 31" stroke="#B69E8E" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M2 40 Q12 35, 22 40 T42 40" stroke="#B69E8E" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          <!-- 手繪圓形日期郵戳 -->
+          <g transform="translate(74, 36) rotate(7)">
+            <circle cx="0" cy="0" r="30" stroke="#9A8478" stroke-width="1.4" stroke-dasharray="3.5 2.5" fill="#FFFDF9" fill-opacity="0.88"/>
+            <circle cx="0" cy="0" r="24.5" stroke="#B69E8E" stroke-width="0.9" opacity="0.7"/>
+            <text x="0" y="-11" text-anchor="middle" fill="#9A8478" font-size="6.2" letter-spacing="1.4" font-family="Cormorant Garamond, serif">POSTMARK</text>
+            <text x="0" y="2.5" text-anchor="middle" fill="#7D6457" font-size="8.4" font-weight="600" font-family="Noto Sans TC, sans-serif">${today.dotDate}</text>
+            <text x="0" y="14" text-anchor="middle" fill="#9A8478" font-size="7.6" font-family="LXGW WenKai TC, serif">${today.weekdayZh}</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildEnvelopePostcardHTML(quote, options = {}) {
+      const { forExport = false } = options;
+      const today = getTodayInfo();
+      const isLong = quote.lineCount >= 8;
+      const typoClass = getTypographyClass(quote);
+      const isFav = state.favorites.some(f => f.id === quote.id);
+      const isTodayFirst = hasValidTodayLock() && state.todayLock.quoteId === quote.id;
+      const badgeText = isTodayFirst ? '今日明信片' : formatQuoteNumber(quote.id);
+      const tapeColor = (CARD_DECK_CONFIG[state.selectedCardIdx] || CARD_DECK_CONFIG[0]).tape;
+
+      const authorHTML = quote.author ? `
+        <div class="mt-4 text-right font-wenkai text-xs sm:text-sm tracking-wide text-[#9A8478]">
+          ── ${escapeHTML(quote.author)}
+        </div>` : '';
+
+      // 歌單連結膠囊（絕不自動播放，且存圖時隱藏）
+      const bgmHTML = (quote.bgmUrl && !forExport) ? `
+        <a href="${quote.bgmUrl}" target="_blank" rel="noopener noreferrer" data-html2canvas-ignore="true"
+           class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full transition-all hover:scale-105 bg-[#F4E9DC] text-[#7A5946] border border-[#E4D3C0] hover:bg-[#EFE0CE]">
+          <span>🎵</span>
+          <span>配這首歌看</span>
+        </a>` : '';
+
+      // 愛心收藏按鈕（存圖時隱藏）
+      const favBtnHTML = !forExport ? `
+        <button onclick="toggleFavorite('${quote.id}')" data-html2canvas-ignore="true" aria-label="收藏這句情話"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs transition-all cursor-pointer ${isFav ? 'bg-[#FCE6E3] text-[#D25E5E] border border-[#F2C3BC]' : 'bg-[#F8F1E7] text-[#9A8478] border border-[#E9DDD0] hover:text-[#D25E5E]'}">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>${isFav ? '已收藏' : '收藏'}</span>
+        </button>` : '';
+
+      // 可選底部署名祝福語
+      const blessingHTML = state.includeBlessing ? `
+        <div class="mt-4 pt-3 border-t border-dashed border-[#DFD2C3] text-left font-wenkai text-[11px] text-[#9A8478] leading-relaxed">
+          祝我自己不再孤單，也祝福看著這段文字的你，永遠不再孤獨。
+        </div>` : '';
+
+      return `
+        <!-- 外層：復古航空信封外框 -->
+        <div class="envelope-outer">
+          <div class="envelope-pocket">
+
+            <!-- 信封頂部微開內裡折角視覺 -->
+            <svg class="pointer-events-none absolute top-0 left-0 w-full h-14 opacity-55" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 L200 44 L400 0" fill="#E3D4BE" opacity="0.55"/>
+              <path d="M0 0 L200 44 L400 0" fill="none" stroke="#CBB9A1" stroke-width="1.2" stroke-dasharray="4 3"/>
+            </svg>
+
+            <!-- 信封頂部小火漆愛心封蠟裝飾 -->
+            <div class="envelope-wax-seal pointer-events-none absolute -top-2.5 right-6 w-8 h-8 rounded-full bg-[#CC7562] flex items-center justify-center text-[#FCEEE6] z-10 border border-[#DF9585]/50">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+
+            <!-- 內層：象牙厚磅明信片紙面（呈現從信封抽出的立體層次） -->
+            <div class="postcard-sheet relative z-10 p-2">
+              <!-- 明信片頂端半透明和紙膠帶 -->
+              <div class="washi-tape" style="background:${tapeColor}; --tape-rot:-2deg; width:78px;"></div>
+
+              <div class="postcard-inner-frame postcard-pad ${isLong ? 'is-long' : ''} flex flex-col justify-between min-h-[290px]">
+
+                <!-- 頂部：左上小標籤 + 右上圓形日期郵戳 SVG -->
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF2E6] text-[#8E7568] border border-[#EFE2D2] font-medium mt-1">
+                    <span>${isTodayFirst ? '✉️' : '📮'}</span>
+                    <span>${badgeText}</span>
+                  </span>
+                  ${buildPostmarkSVG(today)}
+                </div>
+
+                <!-- 情話正文區：全站統一靠左對齊 + 保留換行與空行 -->
+                <div class="my-auto py-2 px-1 sm:px-2">
+                  <p class="font-wenkai text-[#5C4338] whitespace-pre-line text-left break-words ${typoClass}">${escapeHTML(quote.text)}</p>
+                  ${authorHTML}
+                </div>
+
+                <!-- 底部列：左下歌單彩蛋 / 愛心收藏 ＋ 右下乾淨單獨的小貓肉球印記 -->
+                <div class="mt-5 pt-3 border-t border-[#F2E9DF] flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${bgmHTML}
+                    ${favBtnHTML}
+                  </div>
+                  <div class="ml-auto shrink-0">
+                    ${SVGS.cornerCatPaw}
+                  </div>
+                </div>
+
+                ${blessingHTML}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. 三選一 3D 翻牌互動、每日紀錄與暖金星芒特效
+       ========================================================================== */
+    function handleCardPick(cardIdx) {
+      if (state.isAnimating) return;
+      state.isAnimating = true;
+      state.selectedCardIdx = cardIdx;
+
+      const cardEls = document.querySelectorAll('#cards-grid .pick-card');
+      cardEls.forEach((el, idx) => {
+        if (idx === cardIdx) {
+          el.classList.add('chosen-lift');
+        } else if (idx < cardIdx) {
+          el.classList.add('fade-away-left');
+        } else {
+          el.classList.add('fade-away-right');
+        }
+      });
+
+      const chosenQuote = drawNextUniqueQuote();
+
+      // 若今日尚未記錄首抽，記錄為今日第一張明信片
+      if (!hasValidTodayLock()) {
+        state.todayLock = {
+          date: getTodayInfo().isoDate,
+          quoteId: chosenQuote.id,
+          cardIdx
+        };
+        saveStorage(STORAGE_KEYS.TODAY_LOCK, state.todayLock);
+      }
+
+      setTimeout(() => {
+        revealQuote(chosenQuote, cardIdx, { animateFlip: true });
+      }, 240);
+    }
+
+    function revealQuote(quote, cardIdx = 1, { animateFlip = true } = {}) {
+      state.stage = 'revealed';
+      state.currentQuote = quote;
+      state.selectedCardIdx = cardIdx;
+
+      const pickSection = document.getElementById('stage-pick');
+      const revealedSection = document.getElementById('stage-revealed');
+      const flipInner = document.getElementById('flip-inner');
+      const backSlot = document.getElementById('flip-back-slot');
+      const frontSlot = document.getElementById('flip-front-slot');
+      const controls = document.getElementById('action-controls');
+
+      backSlot.innerHTML = buildCardBackHTML(cardIdx, true);
+      frontSlot.innerHTML = buildEnvelopePostcardHTML(quote, { forExport: false });
+
+      pickSection.classList.add('hidden');
+      revealedSection.classList.remove('hidden');
+      revealedSection.classList.add('flex');
+
+      updateReturnTodayButton();
+
+      if (!animateFlip) {
+        flipInner.style.transition = 'none';
+        flipInner.classList.add('is-flipped');
+        controls.classList.remove('opacity-0');
+        controls.classList.add('opacity-100');
+        state.isAnimating = false;
+        void flipInner.offsetWidth;
+        flipInner.style.transition = '';
+        return;
+      }
+
+      // 執行平滑 CSS 3D 翻轉
+      flipInner.style.transition = 'none';
+      flipInner.classList.remove('is-flipped');
+      controls.classList.remove('opacity-100');
+      controls.classList.add('opacity-0');
+
+      void flipInner.offsetWidth;
+      flipInner.style.transition = '';
+
+      requestAnimationFrame(() => {
+        flipInner.classList.add('is-flipped');
+      });
+
+      setTimeout(() => {
+        spawnSparkles();
+        controls.classList.remove('opacity-0');
+        controls.classList.add('opacity-100');
+        state.isAnimating = false;
+      }, 520);
+    }
+
+    function spawnSparkles() {
+      const layer = document.getElementById('sparkle-layer');
+      layer.innerHTML = '';
+      const count = 12;
+      const colors = ['#EBC374', '#E8A895', '#DFAC64', '#9EB59A'];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 74 + Math.random() * 92;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist;
+        const size = 10 + Math.random() * 10;
+        const color = colors[i % colors.length];
+
+        const el = document.createElement('div');
+        el.className = 'sparkle-particle';
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.innerHTML = `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+            <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2Z"/>
+          </svg>
+        `;
+        layer.appendChild(el);
+      }
+
+      setTimeout(() => {
+        layer.innerHTML = '';
+      }, 1020);
+    }
+
+    function resetToPickStage() {
+      if (state.isAnimating) return;
+      state.stage = 'pick';
+      const pickSection = document.getElementById('stage-pick');
+      const revealedSection = document.getElementById('stage-revealed');
+      revealedSection.classList.add('hidden');
+      revealedSection.classList.remove('flex');
+      pickSection.classList.remove('hidden');
+      renderPickStage();
+    }
+
+    function returnToTodayCard() {
+      if (state.isAnimating || !hasValidTodayLock()) return;
+      const todayQuote = quotesPool.find(q => q.id === state.todayLock.quoteId);
+      if (todayQuote) {
+        state.isAnimating = true;
+        revealQuote(todayQuote, state.todayLock.cardIdx ?? 1, { animateFlip: true });
+      }
+    }
+
+    function updateReturnTodayButton() {
+      const btn = document.getElementById('btn-return-today');
+      if (hasValidTodayLock() && !isViewingTodayFirstCard()) {
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    /* ==========================================================================
+       10. 複製文字、底部署名預覽、高解析度 PNG 匯出（含信封外框＋明信片）
+       ========================================================================== */
+    function copyCurrentQuote() {
+      if (!state.currentQuote) return;
+      const textToCopy = state.currentQuote.author
+        ? `${state.currentQuote.text}\n── ${state.currentQuote.author}`
+        : state.currentQuote.text;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('這段話收進口袋囉 ✨');
+      } catch (e) {
+        showToast('複製遇到小狀況，再試一次看看');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function toggleBlessingFooter(checked) {
+      state.includeBlessing = checked;
+      if (state.stage === 'revealed' && state.currentQuote) {
+        document.getElementById('flip-front-slot').innerHTML =
+          buildEnvelopePostcardHTML(state.currentQuote, { forExport: false });
+      }
+    }
+
+    async function exportCurrentPostcard(customQuote = null) {
+      const targetQuote = customQuote || state.currentQuote;
+      if (!targetQuote) return;
+
+      const btnText = document.getElementById('export-btn-text');
+      const prevText = btnText ? btnText.textContent : '收藏這張圖片';
+      if (btnText && !customQuote) btnText.textContent = '製作明信片中...';
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const sandbox = document.getElementById('png-export-sandbox');
+        // 在離屏乾淨容器繪製完整「信封外框＋明信片」，長詩自動隨內容撐高絕不裁切
+        sandbox.innerHTML = `
+          <div id="export-capture-node" style="width: 460px; padding: 18px; background: transparent;">
+            ${buildEnvelopePostcardHTML(targetQuote, { forExport: true })}
+          </div>
+        `;
+
+        const node = document.getElementById('export-capture-node');
+        const canvas = await html2canvas(node, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        const today = getTodayInfo();
+        link.download = `daily-love-postcard-${today.dotDate}-${targetQuote.id}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showToast('明信片圖片已收藏到相簿囉 📸');
+      } catch (err) {
+        console.error(err);
+        showToast('圖片製作稍忙，請再點一次試試');
+      } finally {
+        document.getElementById('png-export-sandbox').innerHTML = '';
+        if (btnText && !customQuote) btnText.textContent = prevText;
+      }
+    }
+
+    /* ==========================================================================
+       11. 口袋收藏夾（新增、移除、點擊載入主舞台重新存圖）
+       ========================================================================== */
+    function toggleFavorite(quoteId) {
+      const idx = state.favorites.findIndex(f => f.id === quoteId);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast('已從口袋收藏移出');
+      } else {
+        const quote = quotesPool.find(q => q.id === quoteId);
+        if (quote) {
+          state.favorites.unshift({
+            ...quote,
+            savedAt: getTodayInfo().dotDate
+          });
+          showToast('悄悄收進口袋收藏夾囉 ❤️');
+        }
+      }
+
+      saveStorage(STORAGE_KEYS.FAVORITES, state.favorites);
+      updateFavoriteBadge();
+
+      if (state.stage === 'revealed' && state.currentQuote && state.currentQuote.id === quoteId) {
+        document.getElementById('flip-front-slot').innerHTML =
+          buildEnvelopePostcardHTML(state.currentQuote, { forExport: false });
+        const heartSvg = document.querySelector('#flip-front-slot button[aria-label="收藏這句情話"] svg');
+        if (heartSvg) heartSvg.classList.add('animate-heart-pop');
+      }
+
+      renderDrawerList();
+    }
+
+    function removeFavorite(quoteId) {
+      state.favorites = state.favorites.filter(f => f.id !== quoteId);
+      saveStorage(STORAGE_KEYS.FAVORITES, state.favorites);
+      updateFavoriteBadge();
+      renderDrawerList();
+      if (state.stage === 'revealed' && state.currentQuote && state.currentQuote.id === quoteId) {
+        document.getElementById('flip-front-slot').innerHTML =
+          buildEnvelopePostcardHTML(state.currentQuote, { forExport: false });
+      }
+    }
+
+    function loadSavedQuoteToStage(quoteId) {
+      const quote = quotesPool.find(q => q.id === quoteId) || state.favorites.find(f => f.id === quoteId);
+      if (!quote) return;
+      closeDrawer();
+      state.isAnimating = true;
+      revealQuote(quote, 0, { animateFlip: true });
+    }
+
+    function exportFavoriteById(quoteId) {
+      const quote = quotesPool.find(q => q.id === quoteId) || state.favorites.find(f => f.id === quoteId);
+      if (!quote) return;
+      exportCurrentPostcard(quote);
+    }
+
+    function updateFavoriteBadge() {
+      const count = state.favorites.length;
+      document.getElementById('fav-count-badge').textContent = count;
+      document.getElementById('drawer-count').textContent = count;
+    }
+
+    function renderDrawerList() {
+      const list = document.getElementById('fav-list');
+      if (state.favorites.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-14 px-4 text-[#9A8478]">
+            <div class="text-3xl mb-2 opacity-70">📮</div>
+            <p class="font-wenkai text-sm mb-1">口袋裡還是空的呢</p>
+            <p class="text-xs opacity-75">翻開明信片點亮愛心，把觸動你的句子收進來吧</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.favorites.map(item => `
+        <article class="rounded-xl bg-[#FFFDF9] border border-[#EAE0D2] p-3.5 shadow-2xs">
+          <div class="flex items-center justify-between text-[10px] text-[#A28B7D] mb-2">
+            <span>收藏於 ${escapeHTML(item.savedAt || getTodayInfo().dotDate)}</span>
+            <div class="flex items-center gap-2.5">
+              <button onclick="loadSavedQuoteToStage('${item.id}')" class="hover:text-[#5C4338] underline cursor-pointer">檢視</button>
+              <button onclick="exportFavoriteById('${item.id}')" class="hover:text-[#5C4338] underline cursor-pointer">存圖</button>
+              <button onclick="removeFavorite('${item.id}')" class="hover:text-[#D25E5E] cursor-pointer">移除</button>
+            </div>
+          </div>
+          <p class="font-wenkai text-xs sm:text-sm text-[#5C4338] leading-relaxed whitespace-pre-line text-left">${escapeHTML(item.text)}</p>
+          ${item.author ? `<div class="mt-2 text-right font-wenkai text-[11px] text-[#9A8478]">── ${escapeHTML(item.author)}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function openDrawer() {
+      renderDrawerList();
+      const overlay = document.getElementById('fav-drawer-overlay');
+      const backdrop = document.getElementById('fav-backdrop');
+      const panel = document.getElementById('fav-panel');
+
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        backdrop.classList.add('opacity-100');
+        panel.classList.remove('translate-x-full');
+        panel.classList.add('translate-x-0');
+      });
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('fav-drawer-overlay');
+      const backdrop = document.getElementById('fav-backdrop');
+      const panel = document.getElementById('fav-panel');
+
+      backdrop.classList.remove('opacity-100');
+      backdrop.classList.add('opacity-0');
+      panel.classList.remove('translate-x-0');
+      panel.classList.add('translate-x-full');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 320);
+    }
+
+    /* ==========================================================================
+       12. 暖色 Toast 輕提示
+       ========================================================================== */
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       13. 初始化啟動流程
+       ========================================================================== */
+    function setupContactLink() {
+      const contactLink = document.getElementById('contact-link');
+      if (!contactLink) return;
+      const buildMailtoHref = () => {
+        const address = ['kudea97', 'gmail.com'].join('@');
+        const subject = encodeURIComponent('每日情話明信片－著作權或出處反映');
+        return `mailto:${address}?subject=${subject}`;
+      };
+      contactLink.setAttribute('href', buildMailtoHref());
+      contactLink.addEventListener('click', () => {
+        contactLink.setAttribute('href', buildMailtoHref());
+      });
+    }
+
+    async function initApp() {
+      try {
+        // 0. 動態組裝頁尾「聯絡我」寄信超連結（不在靜態 HTML 露出信箱明碼）
+        setupContactLink();
+
+        // 1. 優先嘗試載入 ./data/quotes.json，失敗則無縫使用內建 109 則語錄
+        await loadQuotesData();
+
+        // 2. 更新頂部今日日期小標
+        const today = getTodayInfo();
+        const dateChip = document.getElementById('top-date-chip');
+        if (dateChip) {
+          dateChip.innerHTML = `<span>📅</span><span>${today.dotDate} ${today.weekdayZh}</span>`;
+        }
+
+        // 3. 初始化收藏數徽章
+        updateFavoriteBadge();
+
+        // 4. 綁定鍵盤輔助操作（Esc 關閉收藏抽屜、Enter/Space 翻開選中卡片）
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const overlay = document.getElementById('fav-drawer-overlay');
+            if (overlay && !overlay.classList.contains('hidden')) {
+              closeDrawer();
+            }
+          }
+          if (
+            (e.key === 'Enter' || e.key === ' ') &&
+            e.target &&
+            e.target.classList &&
+            e.target.classList.contains('pick-card')
+          ) {
+            e.preventDefault();
+            const idx = Number(e.target.getAttribute('data-card-idx'));
+            if (!Number.isNaN(idx)) handleCardPick(idx);
+          }
+        });
+
+        // 5. 每次開啟網址一律先顯示三張明信片牌背，維持最直覺的抽牌儀式感
+        renderPickStage();
+      } catch (err) {
+        console.error('初始化失敗:', err);
+        renderPickStage();
+      }
+    }
+
+    // 啟動應用程式
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

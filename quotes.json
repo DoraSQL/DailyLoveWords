@@ -1,0 +1,874 @@
+[
+  {
+    "id": "q001",
+    "text": "跟你在一起的時光都很耀眼，因為天氣好、不好、剛剛好，每一天都很美好。",
+    "author": "韓劇《鬼怪》",
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q002",
+    "text": "戒嚴容易，戒你難。",
+    "author": "蔣介石",
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q003",
+    "text": "與其抱怨，不如抱我",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q004",
+    "text": "你是米糕，我是香菜，我們加在一起才是美食。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q005",
+    "text": "天冷了，有什麼事情，到我被窩說。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q006",
+    "text": "我懷疑你的本質是一本書，不然為什麼讓我越看越想睡。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q007",
+    "text": "過於害怕失去\n往往會成為真正失去的主因",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q008",
+    "text": "你的好\n就像無糖黑咖啡\n對的人就知道",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q009",
+    "text": "愛情就是上輩子欠下的情債\n用這輩子還\n我上輩子一定俗不可耐\n搞得我今生無債可還",
+    "author": "三毛",
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q010",
+    "text": "老婆：老公，我這麼胖，你會不會不愛我？\n老公：怎麼會？你瘦的時候住進我心裡；後來變胖了，卡在裡面便出不來。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": true
+  },
+  {
+    "id": "q011",
+    "text": "我們來交換禮物吧\n女：好吧\n男：我是你的，你是我的",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": true
+  },
+  {
+    "id": "q012",
+    "text": "如果你決定要來找我了\n就請你帶著\n足夠愛我的容器\n好讓我把餘生的溫柔\n都盛給你",
+    "author": "陳繁齊〈如果你決定要來〉",
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q013",
+    "text": "最開心的事情，\n第一個想要告訴你；\n最害怕的事情，\n第一個擔心的，也是你。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q014",
+    "text": "願得一心人，白首不相離。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q015",
+    "text": "或許我不該老覺得自己\n缺乏某種命運去擁有更好的東西\n好幾次在睡前我再三的告訴自己\n只要此刻全心全意投入\n其實就是最美好的結局",
+    "author": "節選自羅智成《迷宮書店》",
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q016",
+    "text": "不打擾\n是我最後的溫柔",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q017",
+    "text": "就算我們沒能走到最後\n我也不會遺憾\n你有你的酸甜苦辣\n我有我的喜怒哀樂\n既然相遇的時間不足以讓我們\n為彼此停留\n那就祝今後的我們\n披著各自的驕傲\n互不打擾",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 9,
+    "isDialogue": false
+  },
+  {
+    "id": "q018",
+    "text": "當你放不下對方的時候\n多想想對方\n是怎麼放下你的",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q019",
+    "text": "後來\n我再也沒打擾你\n而你\n再也沒給我任何問候",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q020",
+    "text": "「親吻是一種讓兩個人因太靠近彼此而無法看到對方任何缺點的方法。」",
+    "author": "芮妮．雅斯內克",
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q021",
+    "text": "有沒有那麼一個人\n曾經讓你發了瘋的想\n現在卻是拚了命的忘",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q022",
+    "text": "雖知道某日你或許會棄我而去，總想永遠愛著你\n今夜你會不會來，你的愛還在不在\n只想擁有你，同到未來，陪伴著我相愛",
+    "author": "〈明天你會不會來〉歌詞",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q023",
+    "text": "我會愛你　到地久天長\n我會陪妳　到海枯石爛\n就算回到從前　這仍是我唯一決定\n我選擇了你 你選擇了我　這是我們的選擇",
+    "author": null,
+    "bgmUrl": "https://youtu.be/RxJ4inLyDXA",
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q024",
+    "text": "我能想到最浪漫的事，就是和你一起慢慢變老\n直到我們老得哪兒也去不了，你還依然把我當成手心裡的寶",
+    "author": null,
+    "bgmUrl": "https://youtu.be/VmeM46a3IDc",
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q025",
+    "text": "假如我不曾愛你 我不會失去自己\n想念的刺 釘住我的位置\n因為你總會提醒\n儘管我得到世界 有些幸福不是我的",
+    "author": null,
+    "bgmUrl": "https://youtu.be/y5aYSn_tfUQ",
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q026",
+    "text": "沒結果的花  未完成的牽掛\n我們學會許多說法\n來掩飾不同的傷疤",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q027",
+    "text": "妳之所以感到孤獨\n並不是沒人關心你\n而是你在乎的那個人沒有關心你",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q028",
+    "text": "我願化身石橋\n受那五百年風吹\n只求她從橋上經過",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q029",
+    "text": "讓我親一下\n才知道\n你是王子\n還是青蛙",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q030",
+    "text": "何必念念不忘\n是嫌他不夠殘忍\n還是怪自己不夠蠢",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q031",
+    "text": "總有這樣的日子\n一早醒來\n感覺烏雲層層逼近\n這樣的日子\n必須想想快樂的事\n\n想一想你\n想一想你吧\n你就是那件快樂的事",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 8,
+    "isDialogue": false
+  },
+  {
+    "id": "q032",
+    "text": "萬人寵 不如一人懂。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q033",
+    "text": "這次可不可以換你\n喜歡我到瘋掉？\n可以嗎？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q034",
+    "text": "我的存在早已為你存在\n花的姿態早已為你盛開",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q035",
+    "text": "無數個瞬間都在想\n如果你在就好了\n結果還是我一個人熬過所有痛苦的時刻\n其實有你沒有你也不是這樣重要了",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q036",
+    "text": "早洩者的情色小說：\n有個美女，\n...\n.....\n.......\n完。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 6,
+    "isDialogue": false
+  },
+  {
+    "id": "q037",
+    "text": "有多少次，\n他沒有回覆你的短訊，\n然後讓你沒有了自己。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q038",
+    "text": "手機沒電的時候\n很怕你找我\n卻忘了有電的時候\n你一次都沒主動過",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q039",
+    "text": "你對我來說像毒品，太誘惑了。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q040",
+    "text": "願你不再脆弱\n並永遠不需再假裝堅強",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q041",
+    "text": "如何讓你遇見我\n在我最美麗的時刻　　為這\n我已在佛前　　求了五百年\n求祂讓我們結一段塵緣\n佛於是把我化作一棵樹\n長在你必經的路旁\n在陽光下慎重地開滿了花\n朵朵都是我前世的盼望\n當你走近　　請你細聽\n那顫抖的葉是我等待的熱情\n而當你終於無視地走過\n在你身後落了一地的\n朋友啊　　那不是花瓣\n是我凋零的心",
+    "author": "席慕蓉〈一棵開花的樹〉",
+    "bgmUrl": null,
+    "lineCount": 14,
+    "isDialogue": false
+  },
+  {
+    "id": "q042",
+    "text": "當你了解自己是真心想跟某人共度餘生時，\n你會希望這個餘生越快開始越好。",
+    "author": "諾拉．伊佛朗",
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q043",
+    "text": "他說只是一粒沙而已\n不必在意\n但這粒沙此刻在她眼裡",
+    "author": "蔡仁偉〈傷心事〉",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q044",
+    "text": "不管你曾經被傷害得有多深，\n總會有一個人的出現，\n讓你原諒之前生活對你所有的刁難。",
+    "author": "宮崎駿",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q045",
+    "text": "繫我一生心，負你千行淚。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q046",
+    "text": "大部分的痛苦\n都是不肯離場的結果\n沒有命定的不幸\n只有死命不放的執著",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q047",
+    "text": "喜歡一個人，為什麼非要談戀愛，\n可是喜歡一個人，怎麼甘心只能做朋友。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q048",
+    "text": "你跑這麼慢，\n我當初是怎麼讓你追上的？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q049",
+    "text": "向來緣淺，\n奈何情深。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q050",
+    "text": "等待並不可怕，\n可怕的是不知道何時是個盡頭。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q051",
+    "text": "如果世界上曾經有那個人出現過，\n其他人都會變成將就。\n而我，不願意將就。",
+    "author": "顧漫《何以笙簫默》",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q052",
+    "text": "在感到寂寞的時候，\n可以試著找一些事做，\n或許還是不能解決寂寞這件事，\n但說不定能先處理好其他事。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q053",
+    "text": "這世界上的人何其多，\n卻只有一個你",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q054",
+    "text": "『愛情是什麼？』\n泰戈爾說：眼睛為她下著雨，\n心卻為她打著傘，這就是愛情。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q055",
+    "text": "被一個人深深地愛著將給你力量；\n深深地愛著一個人將給你勇氣。",
+    "author": "宮崎駿《霍爾的移動城堡》",
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q056",
+    "text": "你住的城市下雨了\n想問你有沒有帶傘\n但我忍住了\n就像我愛你\n卻給不了你要的陪伴",
+    "author": "宮崎駿",
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q057",
+    "text": "你可以不喜歡我\n但是你千萬不要喜歡別人",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q058",
+    "text": "你從不孤單，\n因為  這世上肯定有個人，\n在努力地走到你身邊。",
+    "author": "幾米",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q059",
+    "text": "Love is just a word until someone comes along\nand gives it meaning.\n愛只是一個字，直到有人出現賦予它意義。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q060",
+    "text": "親愛的，出去玩累了，\n受傷的話就回來吧\n我還在這裡等你",
+    "author": "張愛玲",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q061",
+    "text": "我顛倒整個世界\n只為擺正妳的倒影",
+    "author": "張愛玲",
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q062",
+    "text": "既然我找不到你，\n只好站在顯眼的地方讓你找到了",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q063",
+    "text": "你說女兒要像你，才不會被人騙走。\n兒子呢也要像你，才會有人送上門。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q064",
+    "text": "後來，我終於知道如何去愛，\n可惜你，早已遠去，消失在人海……",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q065",
+    "text": "如果我是你的一顆淚珠，\n我會落在你的唇間，長駐在你的心裡；\n如果你是我的一顆淚珠，\n我一輩子也不會哭，因為我怕會失去你。",
+    "author": "張愛玲",
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q066",
+    "text": "在一個個漫漫長夜\n思念像千萬隻螞蟻一樣\n啃噬著我的身體",
+    "author": "三毛",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q067",
+    "text": "對不起，是我的錯。\n告訴我你現在好不好，\n你都做了些什麼？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q068",
+    "text": "這樣好的天氣，\n適合出門，\n適合偷拍，\n適合與你，攜手同行",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q069",
+    "text": "愛情，不只是在月夜裡並肩散步，\n更是在風雨中的攜手相行。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q070",
+    "text": "給我一個理由，告訴我，你愛我。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q071",
+    "text": "承認吧，你嫉妒得發狂",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q072",
+    "text": "不是沒想過有朝一日\n重逢會是什麼樣子，\n但怎麼也沒想到，\n居然連說一句「好久不見」的情分都沒有了",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q073",
+    "text": "那時候我眼光不好，\n喜歡了就喜歡了，\n沒有辦法。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q074",
+    "text": "過去的就讓它永遠過去，再也不去在意。\n因為已是如此的累，如此的，迫不及待想要幸福。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q075",
+    "text": "那些留不住的就放手吧，\n給它自由，\n它會更加美麗。",
+    "author": "《歌劇魅影》",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q076",
+    "text": "誰傷害過你\n誰擊潰過你\n都不重要\n重要的是\n誰讓你重現笑容",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q077",
+    "text": "你不用這麼冷淡\n我也沒想過糾纏",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q078",
+    "text": "那時候是多麼的不顧一切\n換來的卻是厭惡嫌棄的眼神\n從他的眼睛裡\n看到一個可笑的我",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q079",
+    "text": "你是我眼都不眨\n就可以說喜歡的人\n我卻是你 頭都不抬\n就可以放手的人",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q080",
+    "text": "既生瑜   何生亮\n既生美食 何生脂肪\n既生我   何不生對象",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q081",
+    "text": "我們即使單獨生活也能過得很好，\n但好不容易相遇了，\n恕我多言：\n要不要生活在一起呢？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q082",
+    "text": "你是我的sunshine，\n是我想拒絕也拒絕不了的陽光",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q083",
+    "text": "如果我知道有一天會這麼愛你\n我一定對你一見鍾情。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q084",
+    "text": "只要你敢\n把後面的幸福\n往我身上賭\n我就敢拚了命\n到最後讓你不輸",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q085",
+    "text": "你說\n會愛我一輩子\n那時我忘了問\n是   這輩子\n或是 下輩子？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 5,
+    "isDialogue": false
+  },
+  {
+    "id": "q086",
+    "text": "我只是希望在你眼裡，\n還是個女人，\n是個愛著你仰慕著你的女人。\n而不是工程師，也不是合作夥伴，更不是孩子的媽。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q087",
+    "text": "不用擔心我們合不合適\n我百搭",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q088",
+    "text": "幸好思念無聲\n怕你震耳欲聾",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q089",
+    "text": "你不願種花\n你說 我不願看著她一點點凋落\n是的 為了避免結束\n你避免了一切開始",
+    "author": "顧城〈避免〉",
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q090",
+    "text": "他肯定沒發現\n你說著不介意時\n眼裡的絕望",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q091",
+    "text": "很慶幸可以走到你身邊，\n很遺憾沒能走進你心裡。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q092",
+    "text": "此路是我開，此樹是我栽，\n要想此路過，留下男人來。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q093",
+    "text": "如果有人對你\n毫不在乎 也不在意\n請相信這是他真實的表現\n而非他在欲擒故縱",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q094",
+    "text": "我從來沒有招惹妳，妳為什麼要來招惹我？\n既然招惹了，為什麼半途而廢？",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q095",
+    "text": "被雨困住的城市\n有你寫的文字陪著我",
+    "author": null,
+    "bgmUrl": "https://youtu.be/2cCligRwFoI",
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q096",
+    "text": "我打江南走過\n那等在季節裡的容顏如蓮花般開落...\n東風不來，三月的柳絮不飛\n你的心如小小的寂寞的城\n恰若青石的街道向晚\n跫音不響，三月的春帷不揭\n你底心是小小的窗扉緊掩\n我達達的馬蹄是美麗的錯誤",
+    "author": "鄭愁予〈錯誤〉",
+    "bgmUrl": null,
+    "lineCount": 8,
+    "isDialogue": false
+  },
+  {
+    "id": "q097",
+    "text": "我們都是孤獨的刺蝟，只有頻率相同的人，\n才能看見彼此內心深處不為人知的優雅。",
+    "author": "妙莉葉．芭貝里《刺蝟的優雅》",
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q098",
+    "text": "妳不一定能得到 白馬王子的擁抱，\n但妳的擁抱讓我覺得 我就是白馬王子。",
+    "author": "幾米",
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q099",
+    "text": "「唯有你也想見我的時候，我們見面才有意義。」",
+    "author": "西蒙波娃",
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q100",
+    "text": "人再多\n沒有你\n依舊孤單",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q101",
+    "text": "陌上花開，可緩緩歸矣",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  },
+  {
+    "id": "q102",
+    "text": "如果愛上你是個錯誤\n我願一直錯下去",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q103",
+    "text": "外表只是我的武裝，\n內心還是需要你的關愛。",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q104",
+    "text": "不如就承認了吧\n妳並沒有想像中堅強\n也不想裝得刀槍不入\n妳只是想被溫暖地抱一下",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 4,
+    "isDialogue": false
+  },
+  {
+    "id": "q105",
+    "text": "如果他喜歡你，就不會曖昧不清；\n如果他不再聯繫你，別為他找理由。\nHe's just not that into you.",
+    "author": "電影《他其實沒那麼喜歡你》",
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q106",
+    "text": "我是瘋了\n從愛上你的那刻起\n瘋得徹底",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q107",
+    "text": "我最怕麻煩\n但只要是你的事\n再怎樣麻煩都不麻煩",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 3,
+    "isDialogue": false
+  },
+  {
+    "id": "q108",
+    "text": "To the world you may be one person,\nbut to me you are the world.",
+    "author": null,
+    "bgmUrl": null,
+    "lineCount": 2,
+    "isDialogue": false
+  },
+  {
+    "id": "q109",
+    "text": "「如果你給我的，和你給別人的是一樣的，那我就不要了。」",
+    "author": "三毛",
+    "bgmUrl": null,
+    "lineCount": 1,
+    "isDialogue": false
+  }
+]
