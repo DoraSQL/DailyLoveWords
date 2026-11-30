@@ -13,12 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="每日情話明信片" />
+  <meta property="og:url" content="https://dorasql.github.io/DailyLoveWords/" />
   <meta property="og:title" content="每日情話明信片｜給今天的自己，一張手寫明信片" />
   <meta property="og:description" content="沒人寫情話給我，我只好自己寫給自己 XD 祝我自己不再孤單。也祝福看著這段文字的你，永遠不再孤獨。" />
-  <!-- 若日後放入 1200x630 的 og-cover.png 分享封面圖，取消下方註解並填入你的正式 GitHub Pages 網址即可生效 -->
+  <!-- 若日後放入 1200x630 的 og-cover.png 分享封面圖到根目錄，取消下方註解即可顯示大張封面圖 -->
   <!--
-  <meta property="og:url" content="https://<你的GitHub帳號>.github.io/DailyLoveWords/" />
-  <meta property="og:image" content="https://<你的GitHub帳號>.github.io/DailyLoveWords/og-cover.png" />
+  <meta property="og:image" content="https://dorasql.github.io/DailyLoveWords/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="每日情話明信片｜暖黃桌燈與奶油手札互動明信片" />
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="每日情話明信片｜給今天的自己，一張手寫明信片" />
   <meta name="twitter:description" content="沒人寫情話給我，我只好自己寫給自己 XD 祝我自己不再孤單。也祝福看著這段文字的你，永遠不再孤獨。" />
-  <!-- <meta name="twitter:image" content="https://<你的GitHub帳號>.github.io/DailyLoveWords/og-cover.png" /> -->
+  <!-- <meta name="twitter:image" content="https://dorasql.github.io/DailyLoveWords/og-cover.png" /> -->
 
   <!-- 內嵌暖色愛心信封分頁小圖示 (Favicon，無需額外圖檔) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF6EE'/%3E%3Crect x='11' y='18' width='42' height='28' rx='5' fill='%23FFFDF9' stroke='%236E4F40' stroke-width='3'/%3E%3Cpath d='M13 20 L32 35 L51 20' fill='none' stroke='%236E4F40' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='4.5' fill='%23D6786D'/%3E%3C/svg%3E" />
@@ -753,6 +753,48 @@
 
         <!-- 頁尾暖心註記與著作權聲明（不納入明信片 PNG 匯出範圍） -->
         <footer class="mt-auto w-full max-w-xl mx-auto pt-10 pb-8 sm:pb-10 text-center">
+          <!-- 社群分享按鈕列（奶油白圓形 × 可可棕線條，不搶主畫面風采） -->
+          <div class="mb-6 flex flex-col items-center gap-2.5">
+            <p class="font-wenkai text-xs text-[#9A8478] tracking-wider">把這份溫柔分享出去</p>
+            <div class="flex items-center justify-center gap-3">
+              <!-- LINE -->
+              <button type="button" onclick="shareToSocial('line')" aria-label="分享到 LINE" title="分享到 LINE"
+                class="w-10 h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] text-[#6E5245] hover:text-[#5C4338] border border-[#E6D7C6] hover:border-[#CBB6A1] shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center cursor-pointer active:scale-95">
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.2c0-4.3-4.1-7.8-9-7.8s-9 3.5-9 7.8c0 3.8 3.3 7.1 7.8 7.7.3.1.7.2.8.5.1.3.1.7 0 1l-.3 1.4c-.1.4-.3 1.5 1.3.8 1.6-.7 8.4-5 8.4-11.4z"/>
+                  <path d="M7.6 10.1v2.6h1.5M10.7 10.1v2.6M12.3 12.7v-2.6l2 2.6v-2.6M16.8 10.1h-1.3v2.6h1.3M15.5 11.4h1.1" stroke-width="1.35"/>
+                </svg>
+              </button>
+
+              <!-- Threads -->
+              <button type="button" onclick="shareToSocial('threads')" aria-label="分享到 Threads" title="分享到 Threads"
+                class="w-10 h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] text-[#6E5245] hover:text-[#5C4338] border border-[#E6D7C6] hover:border-[#CBB6A1] shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center cursor-pointer active:scale-95">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12a7 7 0 1 0-2.6 5.4"/>
+                  <path d="M15.4 11.2c-.2-2-1.5-3.1-3.4-3.1-1.8 0-3.1 1-3.4 2.4"/>
+                  <path d="M15.4 11.8c0 2.1-1.3 3.4-3.3 3.4-1.5 0-2.6-.9-2.6-2.1 0-1.3 1.1-2.1 2.9-2.1 1.1 0 2.1.2 3 .6 1.5.7 2.5 1.9 2.5 3.6 0 2.4-2.1 4.1-5.6 4.1-4.1 0-6.8-2.6-6.8-7.3s2.7-7.3 6.8-7.3c3.9 0 6.5 2.4 6.7 6.5"/>
+                </svg>
+              </button>
+
+              <!-- Facebook -->
+              <button type="button" onclick="shareToSocial('facebook')" aria-label="分享到 Facebook" title="分享到 Facebook"
+                class="w-10 h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] text-[#6E5245] hover:text-[#5C4338] border border-[#E6D7C6] hover:border-[#CBB6A1] shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center cursor-pointer active:scale-95">
+                <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h-2.5C10.3 3 9 4.3 9 6.5V9H6.5v3.5H9V21h3.5v-8.5h2.6l.6-3.5h-3.2V6.8c0-.8.4-1.3 1.3-1.3H15V3z"/>
+                </svg>
+              </button>
+
+              <!-- 複製網址 -->
+              <button type="button" onclick="shareToSocial('copy')" aria-label="複製網站連結" title="複製網站連結"
+                class="w-10 h-10 rounded-full bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] text-[#6E5245] hover:text-[#5C4338] border border-[#E6D7C6] hover:border-[#CBB6A1] shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center cursor-pointer active:scale-95">
+                <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
           <div class="border-t border-[#E8DDD0] pt-5 px-3 space-y-2.5">
             <p class="text-[11px] text-[#9A8478]/80 tracking-wide">
               Daily Love Postcard · 把溫柔留給今天的自己
@@ -888,6 +930,7 @@
 
     // 語錄資料來源路徑（優先讀取同層 ./quotes.json，亦相容 ./data/quotes.json）
     const QUOTES_SOURCE_PATHS = ['./quotes.json', './data/quotes.json'];
+    const SITE_SHARE_URL = 'https://dorasql.github.io/DailyLoveWords/';
 
     // 語錄資料池（啟動時直接從外部 quotes.json 載入）
     let quotesPool = [];
@@ -923,7 +966,7 @@
     }
 
     /* ==========================================================================
-       3. 日期與字串工具
+       3. 日期、字串與剪貼簿工具
        ========================================================================== */
     function getTodayInfo() {
       const now = new Date();
@@ -949,6 +992,32 @@
     function formatQuoteNumber(id) {
       const digits = String(id || '').replace(/\D/g, '');
       return digits ? `No.${digits.padStart(3, '0')}` : 'No.001';
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          // 降級改用 execCommand
+        }
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        return document.execCommand('copy');
+      } catch (e) {
+        return false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
 
     /* ==========================================================================
@@ -1409,31 +1478,8 @@
         ? `${state.currentQuote.text}\n── ${state.currentQuote.author}`
         : state.currentQuote.text;
 
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          showToast('這段話收進口袋囉 ✨');
-          return;
-        } catch (e) {
-          // 降級改用 execCommand
-        }
-      }
-
-      const textarea = document.createElement('textarea');
-      textarea.value = textToCopy;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('這段話收進口袋囉 ✨');
-      } catch (e) {
-        showToast('複製遇到小狀況，再試一次看看');
-      } finally {
-        document.body.removeChild(textarea);
-      }
+      const ok = await copyTextToClipboard(textToCopy);
+      showToast(ok ? '這段話收進口袋囉 ✨' : '複製遇到小狀況，再試一次看看');
     }
 
     function toggleBlessingFooter(checked) {
@@ -1616,7 +1662,74 @@
     }
 
     /* ==========================================================================
-       11. 暖色 Toast 輕提示
+       11. 社群分享功能（LINE / Threads / Facebook / 複製網址）
+       ========================================================================== */
+    function getBaseShareUrl() {
+      try {
+        if (window.location && /^https?:\/\//i.test(window.location.origin)) {
+          return `${window.location.origin}${window.location.pathname}`;
+        }
+      } catch (e) {
+        // 忽略存取限制
+      }
+      return SITE_SHARE_URL;
+    }
+
+    function buildSharePayload() {
+      const baseUrl = getBaseShareUrl();
+      if (state.stage === 'revealed' && state.currentQuote) {
+        const authorPart = state.currentQuote.author ? `\n── ${state.currentQuote.author}` : '';
+        const quoteText = `「${state.currentQuote.text}」${authorPart}`;
+        const shareUrl = `${baseUrl}?q=${encodeURIComponent(state.currentQuote.id)}`;
+        return {
+          url: shareUrl,
+          quoteText,
+          text: `${quoteText}\n\n📮 每日情話明信片｜給今天的自己，一張手寫明信片`
+        };
+      }
+      return {
+        url: baseUrl,
+        quoteText: '',
+        text: '📮 每日情話明信片｜沒人寫情話給我，我只好自己寫給自己 XD 祝我自己不再孤單，也祝福看著這段文字的你，永遠不再孤獨。'
+      };
+    }
+
+    async function shareToSocial(platform) {
+      const { url, quoteText, text } = buildSharePayload();
+
+      if (platform === 'line') {
+        const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+        window.open(lineUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (platform === 'threads') {
+        const threadsUrl = `https://www.threads.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+        window.open(threadsUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (platform === 'facebook') {
+        // Facebook sharer 僅讀取網址 OG 標籤，若正在看特定情話則順手複製該段文字方便貼上
+        if (quoteText) {
+          const copied = await copyTextToClipboard(`${quoteText}\n${url}`);
+          if (copied) {
+            showToast('已複製情話文字，貼上 Facebook 就能分享囉 ✨');
+          }
+        }
+        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        window.open(fbUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (platform === 'copy') {
+        const ok = await copyTextToClipboard(url);
+        showToast(ok ? '網站連結已複製，快分享出去吧 ✨' : '複製遇到小狀況，再試一次看看');
+      }
+    }
+
+    /* ==========================================================================
+       12. 暖色 Toast 輕提示
        ========================================================================== */
     function showToast(message) {
       const box = document.getElementById('toast-box');
@@ -1634,7 +1747,7 @@
     }
 
     /* ==========================================================================
-       12. 初始化啟動流程
+       13. 初始化啟動流程
        ========================================================================== */
     function setupContactLink() {
       const contactLink = document.getElementById('contact-link');
@@ -1689,8 +1802,18 @@
         const loaded = await loadQuotesData();
         if (loaded) {
           showLoadError(false);
-          // 每次開啟網址一律先顯示三張明信片牌背，維持最直覺的抽牌儀式感
-          renderPickStage();
+
+          // 若透過分享連結帶入特定語錄參數 (?q=q001)，直接開啟該張明信片；否則一律先顯示三張牌背
+          const sharedQuoteId = new URLSearchParams(window.location.search).get('q');
+          const sharedQuote = sharedQuoteId
+            ? quotesPool.find(q => q.id === sharedQuoteId)
+            : null;
+
+          if (sharedQuote) {
+            revealQuote(sharedQuote, 1, { animateFlip: false });
+          } else {
+            renderPickStage();
+          }
         } else {
           showLoadError(true);
         }
