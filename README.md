@@ -102,3 +102,7 @@ DailyLoveWords/
 本站不主張所收錄第三方文字的著作權。  
 這裡是我的情話收藏，分享給也喜歡這些句子的人。  
 若有文字誤植、作者或出處漏標或標錯，或權利人希望移除內容，歡迎透過網頁最下方的「聯絡我」連結通知，我會儘快處理。謝謝！
+
+
+😺 如果覺得這個專案還不錯，歡迎幫我點一顆 ⭐ Star！  
+😺 If you find this project helpful, feel free to leave a ⭐ Star!
